@@ -41,7 +41,7 @@
 
 > **Policy statement.** Every graduate shall leave with verified, industry-recognised skills, a public portfolio of deployed work solving real problems, and the judgement to build AI responsibly; and every mark awarded shall be evidence of what the student can build, explain and defend.
 
-📘 **[Read the policy document (49 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 38 technical TikZ/pgfplots diagrams · Indian flag colour theme
+📘 **[Read the policy document (50 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 38 technical TikZ/pgfplots diagrams · Indian flag colour theme
 
 ---
 
@@ -211,7 +211,7 @@ Targets are indicative planning values, set by each institution after its pilot.
 algoprofessor-SFHEP_2026_Policy_Framework/
 ├── policy/
 │   ├── SFHEP_2026_Policy_Framework.tex   # LaTeX source (Times New Roman, TikZ/pgfplots)
-│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 49-page policy document
+│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 50-page policy document
 ├── index.html                            # interactive site (GitHub Pages)
 ├── assets/                               # logo, icon and animated SVGs
 ├── tools/make_svgs.py                    # regenerates every animated SVG
