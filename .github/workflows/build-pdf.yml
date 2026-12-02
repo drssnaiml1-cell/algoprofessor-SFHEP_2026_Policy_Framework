@@ -1,0 +1,24 @@
+name: Build PDF
+
+on:
+  push:
+    paths: ["policy/**.tex", ".github/workflows/build-pdf.yml"]
+  pull_request:
+    paths: ["policy/**.tex"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: SFHEP_2026_Policy_Framework.tex
+          working_directory: policy
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: SFHEP_2026_Policy_Framework
+          path: policy/SFHEP_2026_Policy_Framework.pdf
