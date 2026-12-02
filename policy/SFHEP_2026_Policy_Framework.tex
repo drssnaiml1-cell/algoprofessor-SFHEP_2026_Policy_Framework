@@ -53,7 +53,9 @@
   \begin{tikzpicture}\fill[Saffron,rounded corners=2pt](0,0.9)rectangle(8,1.5);\fill[white,draw=Navy!25](0,0.3)rectangle(8,0.9);\fill[IGreen,rounded corners=2pt](0,-0.3)rectangle(8,0.3);
   \node[font=\Large\bfseries,text=Navy] at (4,0.6) {PART \thepart};\end{tikzpicture}}{14pt}{\color{Navy}\fontsize{30}{36}\selectfont\bfseries}[\vspace{10pt}{\color{IGreen}\rule{0.5\linewidth}{1.2pt}}]
 \titlespacing*{\part}{0pt}{0.28\textheight}{0pt}
-\newcommand{\policypart}[1]{\clearpage\part{#1}\clearpage}
+\newcommand{\policypart}[3]{\clearpage\part{#1}\vspace{18pt}
+  \begin{tcolorbox}[enhanced,colback=SaffronT,colframe=Saffron,boxrule=0.8pt,arc=3pt,width=0.86\linewidth,center,left=10pt,right=10pt,top=8pt,bottom=8pt]
+  \color{Navy}#2\par\smallskip\textbf{In this part:}\par\smallskip #3\end{tcolorbox}\clearpage}
 % every numbered section starts at the top of a new page
 \AddToHook{cmd/section/before}{\clearpage}
 \titleformat{\section}{\color{Navy}\Large\bfseries}{\colorbox{Saffron}{\color{white}\thesection}}{0.6em}{}[{\color{IGreen}\titlerule[1pt]}]
@@ -220,6 +222,31 @@ Contact & ceo@algoprofessor.com\\ \hline
 \end{tikzpicture}
 \end{center}
 
+
+\vspace{10pt}
+\subsection*{\color{Navy}Roles in policy development and review}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.4cm}|X|X|}
+\hline
+\hrow\hdr{Function} & \hdr{Policy Author} & \hdr{Chief Advisor}\\ \hline
+Design & Conceives the framework, Policies I--IV and the three-layer mechanism; drafts all clauses & Provides independent strategic review of scope, feasibility and national relevance\\ \hline
+Technical integrity & Specifies the system architecture, data model, assessment and metrics & Advises on large-scale information-system and data-governance practice\\ \hline
+Adoption & Leads engagements with universities through AlgoProfessor & Advises on institutional and public-sector adoption pathways\\ \hline
+Review & Leads the annual policy review and version control & Chairs or advises the annual strategic review of the framework\\ \hline
+\end{tabularx}}
+\end{center}
+
+\subsection*{\color{Navy}How the framework was developed}
+\begin{center}
+\begin{tikzpicture}[node distance=0.35cm]
+  \foreach \i/\t/\s in {1/{Policy I\\LBIAM}/bs, 2/{Policy II\\EXPLORE}/bg, 3/{Policy III\\Exam Reform}/bs, 4/{Policy IV\\AI + Languages}/bn, 5/{SFHEP-2026\\integration}/bg}{
+    \ifnum\i=1 \node[\s,minimum width=2.7cm,minimum height=1.15cm] (d\i) {\t};
+    \else \pgfmathtruncatemacro{\pr}{\i-1}\node[\s,minimum width=2.7cm,minimum height=1.15cm,right=0.4cm of d\pr] (d\i) {\t}; \draw[a] (d\pr) -- (d\i);\fi}
+\end{tikzpicture}
+\end{center}
+Each policy was first published and tested on its own (websites and open GitHub repositories), then integrated here into one engineered system with shared governance, evidence and metrics.
+
 \clearpage
 \tableofcontents
 \clearpage
@@ -256,7 +283,22 @@ Every graduate shall leave with verified, industry-recognised skills, a public p
 \end{keybox}
 
 % =====================================================================
-\policypart{Context and Diagnosis}
+
+\subsection*{\color{Navy}Who benefits, and how}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.8cm}|X|L{4.4cm}|}
+\hline
+\hrow\hdr{Stakeholder} & \hdr{Benefit} & \hdr{Evidence produced}\\ \hline
+Students & Daily building, eight real projects, verified skills, fair skill-based grades & Repositories, live URLs, Skill Passport, SAI\\ \hline
+Faculty & Clear rubrics, mentoring role, research fast-track, less paper-checking & Course packs, attainment reports\\ \hline
+Institutions & Accreditation evidence from live data, rankings, partnerships & NBA/NAAC reports, KPI dashboard\\ \hline
+Industry & Job-ready, verifiable talent; problems solved; co-created products & Employer ratings, jury scores\\ \hline
+Society & Community, state and SDG problems solved in public & Public dashboards, case studies\\ \hline
+\end{tabularx}}
+\end{center}
+
+\policypart{Context and Diagnosis}{Why reform is needed now: what industry requires from graduates in 2026--2035, and where conventional programmes fall short.}{\S1 Industry needs today \,$\cdot$\, \S2 Problem diagnosis}
 % =====================================================================
 \section{Industry Needs Today}
 \label{sec:industry}
@@ -317,6 +359,22 @@ Reading these sources together, the competencies employers now require can be gr
 \figcap{The eight-dimension graduate competency model. Profiles are illustrative design targets, not measurements.}
 \end{minipage}\end{center}
 
+\subsection{Implications for higher education}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|L{3.4cm}|}
+\hline
+\hrow\hdr{Industry signal} & \hdr{Implication for programmes} & \hdr{SFHEP-2026 response}\\ \hline
+Skills churn (39\% by 2030) & Curricula must be revised every year, not every five & Skill horizon reviewed each semester (M2)\\ \hline
+AI and big data fastest-growing & Every graduate needs data, ML and AI-product skills & Policy IV-A, 16 courses\\ \hline
+Polyglot, AI-assisted coding & Students must read, review and test AI-written code & Policy IV-B; code-explain viva (A4)\\ \hline
+Skills gap is the top barrier & Employers need proof of skill, not marks & Evidence platform; Skill Passport\\ \hline
+Demand for job-ready AI talent doubling & Scale practical training, not only theory & Daily studio (Policy I), 15 h a week\\ \hline
+Graduate--job mismatch & Training must be demand-driven and industry-backed & Industry lens, C1 ratings, FDE course\\ \hline
+\end{tabularx}}
+\end{center}
+These implications define the design requirements that the architecture in Part~B is built to meet.
+
 \section{Problem Diagnosis}
 \subsection{Root-cause analysis}
 \begin{center}\begin{minipage}{\linewidth}\centering
@@ -351,7 +409,7 @@ Evidence & Employers cannot verify skills & Digital Evidence Platform: repositor
 \end{center}
 
 % =====================================================================
-\policypart{Policy Architecture}
+\policypart{Policy Architecture}{How the framework is designed as an engineered system: its vision and goals, the policy stack, the system architecture with a closed-loop control model, and the theory of change.}{\S3 Vision, mission and principles \,$\cdot$\, \S4 Policy stack \,$\cdot$\, \S5 System architecture \,$\cdot$\, \S6 Theory of change}
 % =====================================================================
 \section{Vision, Mission and Principles}
 \begin{greenbox}[Vision.]
@@ -373,6 +431,23 @@ To re-engineer time, problems, assessment, curriculum and pedagogy as one system
 \item \textbf{Equity:} compute, connectivity and reasonable adjustments for every student.
 \item \textbf{Continuous review:} curriculum and assessment are revised annually against data.
 \end{enumerate}
+
+\subsection*{\color{Navy}Strategic goals and indicative targets}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|C{0.8cm}|X|L{3.2cm}|C{1.4cm}|C{1.4cm}|C{1.4cm}|}
+\hline
+\hrow\hdr{No.} & \hdr{Goal} & \hdr{Indicator} & \hdr{2028} & \hdr{2031} & \hdr{2035}\\ \hline
+G1 & Every student builds every day & studio hours per week & 15 & 15 & 15\\ \hline
+G2 & Every graduate owns a real portfolio & graduates with 8 public projects & pilot & $\ge 90\%$ & $\ge 95\%$\\ \hline
+G3 & Assessment measures skill & marks from skill evidence & 100\% & 100\% & 100\%\\ \hline
+G4 & Curricula stay current & courses revised in last 12 months & $\ge 50\%$ & $\ge 90\%$ & 100\%\\ \hline
+G5 & Outcomes are attained & COs at Level $\ge 2$ & $\ge 70\%$ & $\ge 80\%$ & $\ge 90\%$\\ \hline
+G6 & Industry trusts the evidence & mean employer rating (1--5) & $\ge 3.2$ & $\ge 3.5$ & $\ge 3.8$\\ \hline
+G7 & AI is used responsibly & products passing ethics gate first time & $\ge 70\%$ & $\ge 80\%$ & $\ge 90\%$\\ \hline
+\end{tabularx}}
+\end{center}
+\textit{Targets are indicative planning values for an institution adopting the framework from 2027--28; each institution sets its own after the pilot.}
 
 \section{The Policy Stack}
 \label{sec:stack}
@@ -473,6 +548,23 @@ SFHEP-2026 operates as a \emph{closed-loop feedback control system}. The \emph{s
 \figcap{SFHEP-2026 as a closed-loop control system: $e(t)=r(t)-\hat{y}(t)$ is computed every semester and drives corrective action.}
 \end{minipage}\end{center}
 
+\subsection{Control parameters}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.6cm}|X|L{2.3cm}|X|}
+\hline
+\hrow\hdr{Loop element} & \hdr{Definition in SFHEP-2026} & \hdr{Sampling period} & \hdr{Example corrective action}\\ \hline
+Set-point $r(t)$ & Target competency profile per programme (eight dimensions) & annual & add Wave~2 governance skills to Year~3 units\\ \hline
+Output $y(t)$ & Cohort SAI and CO attainment levels & semester & ---\\ \hline
+Error $e(t)$ & $r(t)-\hat{y}(t)$ per competency dimension & semester & flag dimensions with $e > 0.15$\\ \hline
+Controller & Policy Cell decision rules and review meeting & semester & re-weight rubric, add lab, retrain mentors\\ \hline
+Actuators & Five engines (curriculum, pedagogy, time, problem, assessment) & weekly to annual & new problem lens; revised unit; studio hours\\ \hline
+Sensor & Evidence platform and analytics, with data-quality checks & continuous & fix missing evidence before attainment run\\ \hline
+Disturbance $d(t)$ & Technology shifts, cohort variance, partner churn & continuous & skill-horizon update; backup partners\\ \hline
+\end{tabularx}}
+\end{center}
+A \emph{dead-band} is applied: errors smaller than a set tolerance trigger monitoring only, which prevents over-correction from one noisy semester.
+
 \section{Theory of Change}
 \begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.32cm]
@@ -491,7 +583,22 @@ SFHEP-2026 operates as a \emph{closed-loop feedback control system}. The \emph{s
 \textbf{Key assumptions.} (i) Departments can release afternoon hours for studio work within approved credits; (ii) a sufficient pool of real problems exists across the five lenses; (iii) industry partners will rate students and sit on juries; (iv) faculty receive training and workload recognition. Each assumption is monitored as a risk in Section~\ref{sec:risk}.
 
 % =====================================================================
-\policypart{Pedagogy and Policies}
+\subsection{Logical framework matrix}
+\begin{center}
+{\small
+\begin{longtable}{|L{1.8cm}|L{4.0cm}|L{3.2cm}|L{2.7cm}|L{2.6cm}|}
+\hline
+\hrow\hdr{Level} & \hdr{Narrative summary} & \hdr{Verifiable indicators} & \hdr{Means of verification} & \hdr{Assumptions}\\ \hline
+\endhead
+Goal & Industry-ready, responsible AI graduates & placement, higher study, start-ups & graduate tracer study & labour market demand holds\\ \hline
+Purpose & Skill, not recall, is produced and certified & mean SAI; CO attainment & attainment reports & statutory approval granted\\ \hline
+Outputs & Daily builds; 8 projects; skill-based marks; current curriculum & completion rate; uniqueness; revision rate & repositories; register; course packs & faculty trained; partners engaged\\ \hline
+Activities & Three-layer teaching; studio; competitions; hackathons; reviews & hours delivered; events held & timetable; event logs & labs and compute available\\ \hline
+Inputs & Faculty, mentors, labs, GPU credits, partners, platform & budget; staffing ratio $r$ & budget statements & funding approved\\ \hline
+\end{longtable}}
+\end{center}
+
+\policypart{Pedagogy and Policies}{The teaching mechanism and the four subsidiary policies, each written as numbered clauses with diagrams, models and templates.}{\S7 Three-layer teaching \,$\cdot$\, \S8 Policy I \,$\cdot$\, \S9 Policy II \,$\cdot$\, \S10 Policy III \,$\cdot$\, \S11 Policy IV}
 % =====================================================================
 \section{The Three-Layer Teaching Mechanism}
 \label{sec:3l}
@@ -547,6 +654,25 @@ The share of time in each layer shifts as students mature: Foundation dominates 
 
 \subsection{Worked example}
 \textbf{Topic:} retrieval-augmented generation (LLM course). \textbf{F:} why models hallucinate; embeddings; grounding; faithfulness metrics. \textbf{A:} a RAG pipeline in the lab with measured retrieval recall and answer faithfulness. \textbf{P:} a grounded question-answering feature in the student's own product (for example, an assistant answering farmers from state agriculture advisories in the local language), tested with two real users.
+
+\subsection{Three-layer lesson-plan template}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.2cm}|L{2.2cm}|X|L{3.2cm}|}
+\hline
+\hrow\hdr{Segment} & \hdr{Time} & \hdr{Teacher and student activity} & \hdr{Evidence captured}\\ \hline
+\srow F1 Hook & 9:00--9:15 & real problem that needs today's concept & attendance, question log\\ \hline
+\srow F2 Concept & 9:15--10:30 & principles, derivations, worked examples & concept note\\ \hline
+\srow F3 Check & 10:30--11:00 & quick quiz or explain-to-peer & quiz score\\ \hline
+A1 Guided lab & 11:00--12:00 & step-by-step exercise on real data & auto-graded commit\\ \hline
+A2 Extend & 12:00--1:00 & open variation; measure and compare & test results, notebook\\ \hline
+\grow P1 Stand-up & 2:00--2:15 & plan the feature for the student's product & stand-up note\\ \hline
+\grow P2 Build & 2:15--4:30 & integrate the concept into the live product & commits, CI status\\ \hline
+\grow P3 Review & 4:30--5:00 & mentor review; user feedback; AI-use log & review note, log entry\\ \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{Design rules.} (1) Every Foundation concept must have an Application exercise and a Product use the same day. (2) Application tasks use realistic data, never toy data alone. (3) Product work always serves the student's own EXPLORE problem. (4) Evidence is captured automatically wherever possible (commits, CI, logs), so assessment adds no paperwork.
 
 \section{Policy I: Learn by Morning, Build by Evening}
 \begin{clausebox}{Navy}{Policy I clauses}
@@ -612,6 +738,40 @@ where $R_{t-1}$ is the set of statements already used. The bank must therefore g
 \end{minipage}\end{center}
 
 \textbf{Project rubric:} problem understanding and real-world fit 15\%; skill application 25\%; implementation 25\%; data and evidence 10\%; documentation 10\%; GitHub and e-Portfolio compliance 10\%; presentation or viva 5\%.
+
+
+\subsection{Problem-statement template and quality criteria}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.6cm}|X|}
+\hline
+\hrow\hdr{Field} & \hdr{Content required}\\ \hline
+ID and lens & Register ID; one of Industry, Village, State, National, SDG\\ \hline
+Problem owner & Named person or office who will use the solution\\ \hline
+Context & Current process, pain point and who is affected\\ \hline
+Data & Available or collectable data, with consent and licence\\ \hline
+Success measure & Measurable outcome (time saved, accuracy, cost, reach)\\ \hline
+Core skill link & Which semester skill the problem exercises\\ \hline
+Ethics notes & Bias, privacy and safety risks to check at the gate\\ \hline
+\end{tabularx}}
+\end{center}
+A statement is \emph{vetted} only if it is specific, has a real owner, has accessible data, has a measurable success criterion, is feasible within one semester, and exercises the semester's core skill.
+
+
+\subsection{Sample problem statements by lens}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.0cm}|X|L{3.6cm}|}
+\hline
+\hrow\hdr{Lens} & \hdr{Sample statement} & \hdr{Typical semester skill}\\ \hline
+Village & Digitise ration-card records for a gram panchayat; track a farmer's input costs; log borewell water levels & Python (Sem I)\\ \hline
+Industry & Predict machine downtime from sensor logs for a partner MSME & ML \& deep learning (Sem IV)\\ \hline
+State & Build an open-data dashboard of district crop prices for a state department & Data engineering (Sem V)\\ \hline
+National & Multilingual assistant answering citizen questions from public scheme documents & LLMs and RAG (Sem VI)\\ \hline
+SDG & Early-warning model for local flooding using rainfall and river data (SDG 11, 13) & Agentic \& physical AI (Sem VII)\\ \hline
+\end{tabularx}}
+\end{center}
+\textit{Village samples follow the EXPLORE framework; the others are illustrative. Every statement is vetted and logged before assignment.}
 
 \section{Policy III: Examination Reform}
 \begin{clausebox}{SaffronDk}{Policy III clauses (Ref.\ AP/EXR/2026/02)}
@@ -817,7 +977,41 @@ Solutions Architect & $\bullet$ & $\circ$ & & $\circ$ & $\bullet$\\ \hline
 \end{itemize}
 
 % =====================================================================
-\policypart{Curriculum and Assessment Engineering}
+
+\subsubsection*{Laboratory and platform requirements for IV-B}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.6cm}|X|X|}
+\hline
+\hrow\hdr{Language} & \hdr{Toolchain} & \hdr{Lab and cloud set-up}\\ \hline
+Python & Python 3.13+, uv, Ruff, mypy, pytest & Jupyter, GPU notebook pool, LLM API sandbox\\ \hline
+Go & Go 1.2x, gopls, golangci-lint & Docker, kind/k3d Kubernetes, gRPC tooling\\ \hline
+Rust & rustup, cargo, clippy, rustfmt & WebAssembly target, embedded kit (optional), fuzzing tools\\ \hline
+Scala & Scala 3, sbt, scalafmt & Spark cluster or Databricks community, Kafka sandbox\\ \hline
+Java & JDK 21 LTS, Maven/Gradle, Checkstyle & Spring Boot, Testcontainers, Kubernetes namespace\\ \hline
+\end{tabularx}}
+\end{center}
+All five share one CI service (for example GitHub Actions), dependency and secret scanning, and a container registry.
+
+\subsubsection*{Placing the 21 courses across eight semesters (indicative)}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|C{1.4cm}|X|X|}
+\hline
+\hrow\hdr{Sem} & \hdr{IV-B language course} & \hdr{IV-A AI courses}\\ \hline
+I & EPL-201 Python & ---\\ \hline
+II & EPL-205 Java & EAI-101 Artificial Intelligence\\ \hline
+III & EPL-202 Go or EPL-204 Scala & EAI-102 Machine Learning; EAI-109 Data Engineering\\ \hline
+IV & --- & EAI-103 Deep Learning; EAI-105 Computer Vision\\ \hline
+V & EPL-203 Rust & EAI-106 LLMs; EAI-110 Trustworthy AI; one emerging elective\\ \hline
+VI & --- & EAI-107 Agentic AI; EAI-108 Generative AI; EAI-104 RL\\ \hline
+VII & --- & EAI-116 Forward Deployed Engineering; emerging electives (111--115)\\ \hline
+VIII & --- & capstone integration (E8)\\ \hline
+\end{tabularx}}
+\end{center}
+\textit{Institutions map courses to their own credit structure and existing approved syllabi.}
+
+\policypart{Curriculum and Assessment Engineering}{How courses are designed and kept current, and how outcomes are measured, from the skill horizon to CO--PO attainment and the Skill Attainment Index.}{\S12 Curriculum engineering method \,$\cdot$\, \S13 Assessment engineering and attainment}
 % =====================================================================
 \section{The Curriculum Engineering Method}
 \label{sec:cem}
@@ -861,6 +1055,33 @@ Solutions Architect & $\bullet$ & $\circ$ & & $\circ$ & $\bullet$\\ \hline
 
 \subsection{Course pack standard}
 Every course is published as an open GitHub course pack containing: syllabus and lesson plan with CO--PO mapping; unit notes and presentations with sources; laboratory manual, notebooks and auto-graded problem sets; Bloom-tagged question bank and quizzes; projects, research ideas and assignments; interview preparation and certification map; a three-layer map for every unit; and a CO attainment workbook for NBA and NAAC.
+
+
+\subsection{Course-pack quality checklist}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|C{0.8cm}|X|C{2.2cm}|}
+\hline
+\hrow\hdr{No.} & \hdr{Check} & \hdr{Verified by}\\ \hline
+1 & Five COs, each with a Bloom level and CO--PO mapping & Course coordinator\\ \hline
+2 & Every unit has a hands-on outcome and a three-layer map & Peer reviewer\\ \hline
+3 & Eight labs run end-to-end from a clean environment (CI passes) & Lab in-charge\\ \hline
+4 & Every assessment element has a published rubric & HoD\\ \hline
+5 & Capstone brief linked to an EXPLORE lens & Mentor\\ \hline
+6 & Certifications and tools checked against current versions & Industry reviewer\\ \hline
+7 & Accessibility: alt-text, captions, offline copies & Coordinator\\ \hline
+8 & Licence and attribution for all third-party material & Coordinator\\ \hline
+\end{tabularx}}
+\end{center}
+
+\subsection{Annual curriculum review protocol}
+\begin{enumerate}
+\item \textbf{Collect:} attainment, SAI, employer ratings, student feedback, skill-horizon update.
+\item \textbf{Diagnose:} list COs below Level~2 and competency dimensions with high error $e$.
+\item \textbf{Propose:} unit, lab or rubric changes, each traced to a diagnosed gap.
+\item \textbf{Approve:} Board of Studies approves; changes logged with version numbers.
+\item \textbf{Release:} updated course packs published before the next semester; old versions archived.
+\end{enumerate}
 
 \section{Assessment Engineering and Attainment}
 \subsection{CO attainment}
@@ -915,7 +1136,29 @@ Each course outcome is mapped to programme outcomes with a correlation strength 
 \figcap{Illustrative CO--PO correlation matrix for one course (PO1--PO12 as in NBA engineering programmes). Each institution sets its own approved mapping.}
 \end{minipage}\end{center}
 
-\policypart{Operations}
+
+\subsection{Worked example: computing attainment}
+Consider a course with 60 students, target threshold $\theta = 0.6$ and the following share of students reaching $\theta$ on each CO's mapped elements (illustrative):
+\begin{center}
+{\small
+\begin{tabular}{|C{1.6cm}|C{1.9cm}|C{1.6cm}|C{2.2cm}|C{2.2cm}|C{2.0cm}|}
+\hline
+\hrow\hdr{CO} & \hdr{Students $\ge\theta$} & \hdr{$\alpha_j$} & \hdr{Direct level} & \hdr{Indirect level} & \hdr{Final}\\ \hline
+CO1 & 47 & 0.78 & 3 & 3 & 3.0\\ \hline
+CO2 & 40 & 0.67 & 2 & 3 & 2.2\\ \hline
+CO3 & 34 & 0.57 & 1 & 2 & 1.2\\ \hline
+CO4 & 43 & 0.72 & 3 & 2 & 2.8\\ \hline
+CO5 & 38 & 0.63 & 2 & 2 & 2.0\\ \hline
+CO6 & 45 & 0.75 & 3 & 3 & 3.0\\ \hline
+\end{tabular}}
+\end{center}
+Final $= 0.8\times$direct $+ 0.2\times$indirect. For PO1, using the matrix column $(3,2,2,1,1,3)$:
+\[
+\text{PO1} = \frac{3(3.0)+2(2.2)+2(1.2)+1(2.8)+1(2.0)+3(3.0)}{3+2+2+1+1+3} = \frac{29.6}{12} \approx 2.47 .
+\]
+CO3 falls below Level~2, so the PDCA \emph{Act} step targets its unit, lab and rubric in the next review.
+
+\policypart{Operations}{How the framework runs day to day: the evidence platform and its data model, governance, risk management and institutional maturity.}{\S14 Digital evidence platform \,$\cdot$\, \S15 Governance \,$\cdot$\, \S16 Risk register \,$\cdot$\, \S17 Maturity model}
 % =====================================================================
 \section{Digital Evidence Platform}
 \label{sec:dep}
@@ -1129,7 +1372,24 @@ Evidence & Course repositories & Department GitHub organisation & Full platform,
 \end{center}
 
 % =====================================================================
-\policypart{Implementation and Measurement}
+
+\subsection{Self-assessment scoring}
+Score each dimension 0--3 (0 conventional, 1 pilot, 2 department, 3 institution-wide). The maturity level follows from the mean score $\bar{m}$ across the five dimensions.
+\begin{center}
+{\small
+\begin{tabular}{|C{3.0cm}|C{2.2cm}|L{8.4cm}|}
+\hline
+\hrow\hdr{Mean score $\bar{m}$} & \hdr{Level} & \hdr{Recommended next step}\\ \hline
+$< 0.5$ & L0 & Skill-gap audit and a one-department pilot\\ \hline
+$0.5$--$1.29$ & L1 & Extend studio, register and Policy III to the whole department\\ \hline
+$1.3$--$2.19$ & L2 & Institution-wide roll-out and full evidence platform\\ \hline
+$2.2$--$2.79$ & L3 & Annual skill-horizon review, research and a Centre of Excellence\\ \hline
+$\ge 2.8$ & L4 & Share practice and mentor peer institutions\\ \hline
+\end{tabular}}
+\end{center}
+The same scoring is available as an interactive readiness check on the companion website.
+
+\policypart{Implementation and Measurement}{How an institution adopts the framework and measures its impact through to 2035.}{\S18 One semester \,$\cdot$\, \S19 Roadmap \,$\cdot$\, \S20 Monitoring \,$\cdot$\, \S21 Impact 2026--2035 \,$\cdot$\, \S22 Engagement \,$\cdot$\, \S23 Conclusion}
 % =====================================================================
 \section{One Semester, All Instruments}
 \begin{center}
@@ -1182,6 +1442,21 @@ Evidence & Course repositories & Department GitHub organisation & Full platform,
 \end{tikzpicture}
 \figcap{Typical 24-month roadmap (M = month).}
 \end{minipage}\end{center}
+
+\subsection{Milestones and decision gates}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|C{1.1cm}|C{1.3cm}|X|X|}
+\hline
+\hrow\hdr{Gate} & \hdr{Month} & \hdr{Exit criteria} & \hdr{Decision}\\ \hline
+G0 & M2 & audit report; adoption plan; budget estimate & approve preparation\\ \hline
+G1 & M4 & statutory approval; credits and scheme notified & proceed to training\\ \hline
+G2 & M5 & mentors trained; register seeded ($\ge N\cdot Y$ statements); platform live & start pilot\\ \hline
+G3 & M11 & pilot results; attainment; feedback; external review & scale, adjust or pause\\ \hline
+G4 & M13 & revised rubrics and logistics approved & institution-wide roll-out\\ \hline
+G5 & M24 & first full-year KPIs published & enter annual review cycle\\ \hline
+\end{tabularx}}
+\end{center}
 
 \subsection{Resource model}
 For a department with $N$ students per year across $Y$ years, the framework requires per semester:
@@ -1259,6 +1534,21 @@ Quality assurance follows the Deming \emph{Plan--Do--Check--Act} cycle, which al
 \end{tikzpicture}
 \figcap{Plan--Do--Check--Act cycle applied each semester.}
 \end{minipage}\end{center}
+
+
+\subsection{Annual quality calendar}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.6cm}|X|L{3.0cm}|}
+\hline
+\hrow\hdr{When} & \hdr{Quality activity} & \hdr{Owner}\\ \hline
+Before each semester & rubrics published; register refreshed; course packs released & HoD, coordinators\\ \hline
+Weeks 1--2 & rater calibration on anchor samples & Juries\\ \hline
+Mid-semester & data-quality audit of evidence platform; mid-semester demo review & Policy Cell\\ \hline
+End of semester & moderation; attainment run; KPI dashboard update & Exam cell, analytics\\ \hline
+Annually & skill-horizon review; curriculum revision; external audit; public report & Academic Council\\ \hline
+\end{tabularx}}
+\end{center}
 
 \section{How SFHEP-2026 Helps from 2026 to 2035}
 \label{sec:horizon2035}
@@ -1344,6 +1634,36 @@ Department Partnership (L2) & Up to four departments, one year & Curriculum revi
 \end{tabularx}
 \end{center}
 
+
+\subsection{How an engagement runs}
+\begin{center}
+\begin{tikzpicture}[node distance=0.4cm]
+  \node[bs,minimum width=3.4cm,minimum height=1.5cm,text width=3.2cm] (e1) {1. Discover\\[2pt]\footnotesize\mdseries leadership meeting, skill-gap audit of syllabus, labs and faculty};
+  \node[bn,right=of e1,minimum width=3.4cm,minimum height=1.5cm,text width=3.2cm] (e2) {2. Design\\[2pt]\footnotesize\mdseries customised plan, credit map, lab plan, faculty roadmap};
+  \node[bg,right=of e2,minimum width=3.4cm,minimum height=1.5cm,text width=3.2cm] (e3) {3. Deliver\\[2pt]\footnotesize\mdseries FDPs, labs, GitHub course packs, register, pilot};
+  \node[bs,text=Navy,right=of e3,minimum width=3.4cm,minimum height=1.5cm,text width=3.2cm] (e4) {4. Measure\\[2pt]\footnotesize\mdseries attainment, SAI, KPIs, certifications, placements};
+  \draw[a] (e1)--(e2); \draw[a] (e2)--(e3); \draw[a] (e3)--(e4);
+  \draw[as,rounded corners] (e4.south) -- ++(0,-0.5) -| node[pos=0.25,below,font=\scriptsize,text=SaffronDk]{each semester's results feed the next design cycle} (e2.south);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Deliverables by engagement model}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|X|C{2.0cm}|C{2.4cm}|C{2.4cm}|}
+\hline
+\hrow\hdr{Deliverable} & \hdr{Pilot} & \hdr{Department} & \hdr{Alliance}\\ \hline
+Skill-gap audit report & $\checkmark$ & $\checkmark$ & $\checkmark$\\ \hline
+Faculty development programmes & 1 & per course & institution-wide\\ \hline
+GitHub course packs & 1--2 courses & all department courses & all programmes\\ \hline
+Central Exploration Register & one batch & department & institution\\ \hline
+Policy III assessment set-up & 1 course & department & institution\\ \hline
+Evidence platform and dashboard & basic & full & full + ABC integration\\ \hline
+Accreditation evidence pack & --- & $\checkmark$ & $\checkmark$\\ \hline
+Centre of Excellence & --- & --- & $\checkmark$\\ \hline
+\end{tabularx}}
+\end{center}
+
 \section{Conclusion}
 India's demand for AI talent is doubling while two in five graduates are not yet assessed as job-ready. SFHEP-2026 responds with an engineered system rather than a slogan: \emph{time} for building every day, a \emph{unique real problem} every semester, \emph{assessment entirely by demonstrated skill}, an \emph{enterprise AI curriculum} designed backwards from the skill horizon, and \emph{three-layer teaching} that carries every concept to a product. Its governance, evidence platform, risk controls and metrics make the reform auditable and improvable year on year.
 
@@ -1352,6 +1672,39 @@ Vice-Chancellors, Deans and Heads of Department who wish to adopt, pilot or adap
 \end{keybox}
 
 % =====================================================================
+
+
+\subsection*{\color{Navy}The framework in one table}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.4cm}|X|L{4.0cm}|}
+\hline
+\hrow\hdr{Instrument} & \hdr{What it changes} & \hdr{Key measure}\\ \hline
+Policy I (LBIAM) & Afternoons become a daily 3-hour Project Studio & 15 studio hours a week\\ \hline
+Policy II (EXPLORE) & One unique real problem per student per semester & 100\% problem uniqueness\\ \hline
+Policy III (Exam Reform) & 100 marks from demonstrated skill; hackathon end-exam & pass: $\ge$40 and D $\ge$20\\ \hline
+Policy IV (Curriculum) & 16 AI courses on 5 language courses & 21 courses, annual revision\\ \hline
+Three-layer teaching & Every topic: Foundation, Application, Product & same-day transfer\\ \hline
+Evidence platform & Every mark traceable to an artefact & SAI, CO--PO attainment\\ \hline
+Governance \& PDCA & Closed-loop review every semester & KPI dashboard, annual report\\ \hline
+\end{tabularx}}
+\end{center}
+
+\subsection*{\color{Navy}Call to action}
+\begin{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.4cm}|X|}
+\hline
+\hrow\hdr{Stakeholder} & \hdr{First step}\\ \hline
+Vice-Chancellors & Sponsor a one-department pilot for 2027--28 and set up the Policy Cell\\ \hline
+Deans and HoDs & Run the readiness check; seed the problem register; nominate mentors\\ \hline
+Faculty & Convert one course to three-layer lessons and publish its course pack\\ \hline
+Students & Start a public repository and a reflective log from Semester~I\\ \hline
+Industry & Contribute one live problem a semester and join a product jury\\ \hline
+Regulators & Recognise studio credits and skill-based end-examinations in approval processes\\ \hline
+\end{tabularx}}
+\end{center}
+
 \section*{\color{Navy}Glossary}
 \addcontentsline{toc}{section}{Glossary}
 {\small
@@ -1359,13 +1712,28 @@ Vice-Chancellors, Deans and Heads of Department who wish to adopt, pilot or adap
 \hline
 \hrow\hdr{Term} & \hdr{Meaning}\\ \hline
 ABC & Academic Bank of Credits\\ \hline
+BPMN & Business Process Model and Notation; used for the swimlane chart\\ \hline
+CI/CD & Continuous integration and delivery: automated build, test and deployment on every commit\\ \hline
 CO / PO / PSO & Course, programme and programme-specific outcomes\\ \hline
+Cohen's $\kappa$ & Agreement statistic between raters corrected for chance; weighted form for ordinal rubric levels\\ \hline
+DPDP Act & Digital Personal Data Protection Act, 2023\\ \hline
 EPL & Enterprise Programming Languages (Policy IV-B): EPL-201 Python, EPL-202 Go, EPL-203 Rust, EPL-204 Scala, EPL-205 Java\\ \hline
+ERD & Entity--relationship diagram of the evidence store\\ \hline
 EXPLORE & Eight-semester eXPerience Ladder for Original Research \& Engineering (Policy II)\\ \hline
-FDE & Forward Deployed Engineering\\ \hline
+FDE & Forward Deployed Engineering (EAI-116)\\ \hline
+FSM & Finite-state machine; used for the problem-statement lifecycle\\ \hline
+ICC & Intraclass correlation coefficient, a reliability measure for continuous scores\\ \hline
+Idempotent ingestion & Capturing events so that repeated delivery does not create duplicate records\\ \hline
 LBIAM & Learn by Morning, Build by Evening (Policy I)\\ \hline
+Logframe & Logical framework matrix linking inputs, activities, outputs, purpose and goal\\ \hline
+Medallion architecture & Data layered as bronze (raw), silver (cleaned) and gold (conformed facts)\\ \hline
 OBE & Outcome-based education\\ \hline
+PDCA & Plan--Do--Check--Act continuous-improvement cycle\\ \hline
+RACI & Responsible, Accountable, Consulted, Informed\\ \hline
+RAG & Retrieval-augmented generation\\ \hline
+RBAC & Role-based access control\\ \hline
 SAI & Skill Attainment Index\\ \hline
+SBOM & Software bill of materials, listing every dependency in a build\\ \hline
 Skill Passport & Semester micro-badges verifying ten industry skills\\ \hline
 \end{tabularx}}
 
