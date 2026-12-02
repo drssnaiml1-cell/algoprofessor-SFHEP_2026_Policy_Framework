@@ -7,7 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="policy/SFHEP_2026_Policy_Framework.pdf"><img src="https://img.shields.io/badge/Policy_Document-40--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Policy PDF"></a>
+  <img src="assets/svg/chief_advisor.svg" alt="AlgoProfessor Chief Advisor: Dr. C.S.R. Prabhu (Dr. Chivukula Sree Rama Prabhu), former Director General, National Informatics Centre (NIC), New Delhi (retired)" width="100%">
+</p>
+
+<p align="center">
+  <a href="policy/SFHEP_2026_Policy_Framework.pdf"><img src="https://img.shields.io/badge/Policy_Document-44--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Policy PDF"></a>
   <a href="policy/SFHEP_2026_Policy_Framework.tex"><img src="https://img.shields.io/badge/Source-LaTeX-000080?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX source"></a>
   <a href="https://drssnaiml1-cell.github.io/algoprofessor-SFHEP_2026_Policy_Framework/"><img src="https://img.shields.io/badge/Live_Site-Interactive-138808?style=for-the-badge&logo=githubpages&logoColor=white" alt="Interactive site"></a>
   <a href="mailto:ceo@algoprofessor.com"><img src="https://img.shields.io/badge/Adopt_it-ceo%40algoprofessor.com-FF9933?style=for-the-badge&logo=maildotru&logoColor=white" alt="Contact"></a>
@@ -29,7 +33,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/svg/stats_animated.svg" alt="100 marks from skill, 8 projects per graduate, 3 teaching layers, 16 enterprise AI courses, 15 studio hours a week, 5 problem lenses, 0 new syllabi" width="100%">
+  <img src="assets/svg/stats_animated.svg" alt="100 marks from skill, 8 projects per graduate, 3 teaching layers, 21 AI and language courses, 15 studio hours a week, 5 problem lenses, 0 new syllabi" width="100%">
 </p>
 
 > **SFHEP-2026 · Ref. AP/POL/2026/01 · Version 1.0 · December 2026**<br>
@@ -37,7 +41,7 @@
 
 > **Policy statement.** Every graduate shall leave with verified, industry-recognised skills, a public portfolio of deployed work solving real problems, and the judgement to build AI responsibly; and every mark awarded shall be evidence of what the student can build, explain and defend.
 
-📘 **[Read the policy document (40 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 25+ TikZ/pgfplots diagrams · Indian flag colour theme
+📘 **[Read the policy document (44 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 30 TikZ/pgfplots diagrams · Indian flag colour theme
 
 ---
 
@@ -62,7 +66,7 @@
 | I | **Learn by Morning, Build by Evening (LBIAM)** | *When* do students build? | [policies.algoprofessor.com](https://www.policies.algoprofessor.com) |
 | II | **EXPLORE Framework** | *What* problems do they solve? | [campus.algoprofessor.com](https://campus.algoprofessor.com) |
 | III | **Examination Reform Policy 2026** | *How* are they assessed? | [algoprofessor-exam-reform-policy](https://github.com/drssnaiml1-cell/algoprofessor-exam-reform-policy) |
-| IV | **Enterprise AI Product Development Curriculum** | *What* do they learn? | [enterprise-ai-syllabus](https://github.com/drssnaiml1-cell/enterprise-ai-syllabus) |
+| IV | **Enterprise Curriculum**: IV-A Enterprise AI (16 courses) + IV-B Enterprise Programming Languages (5 courses) | *What* do they learn? | [enterprise-ai-syllabus](https://github.com/drssnaiml1-cell/enterprise-ai-syllabus) · [programming-languages](https://github.com/drssnaiml1-cell/enterprise-ai-syllabus/tree/main/programming-languages) |
 | M1 | **Three-Layer Teaching Mechanism** | *How* is every topic taught? | Section 7 |
 | M2 | **Curriculum Engineering Method** | *How* do courses stay current? | Section 12 |
 | M3 | **Digital Evidence Platform** | *How* is skill verified? | Section 14 |
@@ -122,9 +126,22 @@ The written end-semester exam is replaced by a 24-hour hackathon. Pass with **�
 </details>
 
 <details>
-<summary><b>🟦 Policy IV · Enterprise AI Curriculum</b></summary>
+<summary><b>🟦 Policy IV · Enterprise Curriculum (AI + Programming Languages)</b></summary>
 
-Sixteen courses in three tracks: Core AI (EAI-101 to 110), Emerging Technologies (EAI-111 to 115) and Industry Practice (EAI-116 Forward Deployed Engineering). Five units each, 45 lecture + 30 lab hours (3–0–2–4), eight labs, five COs mapped to Bloom levels, and an enterprise capstone.
+**IV-A · Enterprise AI (16 courses):** Core AI (EAI-101 to 110), Emerging Technologies (EAI-111 to 115) and Industry Practice (EAI-116 Forward Deployed Engineering).
+
+**IV-B · Enterprise Programming Languages (5 courses):** the polyglot engineering foundation under the AI courses.
+
+| Code | Course | Enterprise capstone |
+|---|---|---|
+| EPL-201 | Python Programming for AI & Enterprise | AI-powered business insights service (FastAPI, Polars, ML model, LLM agent) |
+| EPL-202 | Go Programming for Cloud-Native Systems | Cloud-native AI gateway (multi-LLM routing, gRPC, Kubernetes operator) |
+| EPL-203 | Rust Programming for Safe Systems | Secure high-performance inference service (Axum, Tokio, ONNX/Candle, Wasm) |
+| EPL-204 | Scala Programming for Big Data & Functional Systems | Real-time financial data platform (Kafka, Spark Streaming, Delta Lake) |
+| EPL-205 | Java Programming for Enterprise & AI Applications | AI-enabled commerce platform (Spring Boot microservices, Spring AI) |
+
+**Pathway:** Sem I Python → Sem II Java → Sem III–IV Go or Scala → Sem V–VI Rust, with EXPLORE projects using each language.
+Every course: five units with hands-on outcomes, 45 lecture + 30 lab hours (3–0–2–4), eight labs, five COs mapped to Bloom levels, and an enterprise capstone. Common standards: Git and code review, CI tests, containers, security scanning, reviewed AI coding assistants.
 </details>
 
 ---
@@ -184,6 +201,7 @@ Targets are indicative planning values, set by each institution after its pilot.
 | Policy III interactive site | [drssnaiml1-cell.github.io/algoprofessor-exam-reform-policy](https://drssnaiml1-cell.github.io/algoprofessor-exam-reform-policy/) |
 | Policy IV repository | [github.com/drssnaiml1-cell/enterprise-ai-syllabus](https://github.com/drssnaiml1-cell/enterprise-ai-syllabus) |
 | Policy IV 3D website | [drssnaiml1-cell.github.io/enterprise-ai-syllabus](https://drssnaiml1-cell.github.io/enterprise-ai-syllabus/) |
+| Policy IV-B Programming Languages | [enterprise-ai-syllabus/programming-languages](https://github.com/drssnaiml1-cell/enterprise-ai-syllabus/tree/main/programming-languages) |
 
 ### Repository
 
@@ -191,7 +209,7 @@ Targets are indicative planning values, set by each institution after its pilot.
 algoprofessor-SFHEP_2026_Policy_Framework/
 ├── policy/
 │   ├── SFHEP_2026_Policy_Framework.tex   # LaTeX source (Times New Roman, TikZ/pgfplots)
-│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 40-page policy document
+│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 44-page policy document
 ├── index.html                            # interactive site (GitHub Pages)
 ├── assets/                               # logo, icon and animated SVGs
 ├── tools/make_svgs.py                    # regenerates every animated SVG
@@ -214,6 +232,8 @@ python3 tools/make_svgs.py                              # rebuild the animated S
 <p align="center">
   <img src="assets/algoprofessor-icon.png" alt="AlgoProfessor" width="56"><br>
   <b>Dr S Satyanarayana</b> Ph.D., PDF(AI), FARSC<br>
-  Founder, CEO & Chief Agentic AI Scientist, AlgoProfessor · Dr. S. Satyanarayana Policy Consulting<br>
+  Founder, CEO & Chief Agentic AI Scientist, AlgoProfessor · Dr. S. Satyanarayana Policy Consulting<br><br>
+  <b>AlgoProfessor Chief Advisor:</b> Dr. C.S.R. Prabhu (Dr. Chivukula Sree Rama Prabhu)<br>
+  Former Director General, National Informatics Centre (NIC), New Delhi (retired)<br><br>
   <a href="https://www.policies.algoprofessor.com">www.policies.algoprofessor.com</a> · <a href="mailto:ceo@algoprofessor.com">ceo@algoprofessor.com</a>
 </p>

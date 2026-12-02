@@ -77,7 +77,7 @@ def banner():
 
 # 2 -------------------------------------------------------------- stats
 def stats():
-    items = [("100", "marks from skill"), ("8", "projects per graduate"), ("3", "teaching layers"), ("16", "enterprise AI courses"),
+    items = [("100", "marks from skill"), ("8", "projects per graduate"), ("3", "teaching layers"), ("21", "AI &amp; language courses"),
              ("15 h", "studio per week"), ("5", "problem lenses"), ("0", "new syllabi needed")]
     w, cw, gap = 1000, 130, 10
     b = ""
@@ -89,7 +89,7 @@ def stats():
               f'<rect x="{x}" y="22" width="{cw}" height="9" rx="4" fill="{c}"/>'
               f'<text x="{x+cw/2}" y="82" text-anchor="middle" font-size="38" font-weight="bold" fill="{c if c!=S else SD}">{n}</text>'
               f'<text x="{x+cw/2}" y="108" text-anchor="middle" font-size="14" fill="{N}">{l}</text></g>')
-    save("stats_animated.svg", svg(w, 148, b, "100 marks from skill, 8 projects, 3 layers, 16 courses, 15 h studio, 5 lenses, 0 new syllabi"))
+    save("stats_animated.svg", svg(w, 148, b, "100 marks from skill, 8 projects, 3 layers, 21 courses, 15 h studio, 5 lenses, 0 new syllabi"))
 
 
 # 3 -------------------------------------------------------------- policy stack (house)
@@ -99,7 +99,7 @@ def stack():
     b += (f'<polygon points="60,165 500,72 940,165" fill="{S}" class="pop"/>'
           f'<text x="500" y="145" text-anchor="middle" font-size="22" font-weight="bold" fill="{W}" class="in" style="animation-delay:.4s">Industry-Ready, Responsible AI Graduate</text>')
     pil = [("I", "Learn by Morning,", "Build by Evening", "TIME", N), ("II", "EXPLORE", "Framework", "PROBLEMS", G),
-           ("III", "Examination", "Reform", "ASSESSMENT", SD), ("IV", "Enterprise AI", "Curriculum", "CONTENT", N)]
+           ("III", "Examination", "Reform", "ASSESSMENT", SD), ("IV", "Enterprise AI &amp;", "Languages", "CONTENT", N)]
     for i, (n, a, c2, role, col) in enumerate(pil):
         x = 75 + i * 218
         b += (f'<g class="rise" style="animation-delay:{.5+i*.25:.2f}s"><rect x="{x}" y="178" width="196" height="170" rx="6" fill="{W}" stroke="{col}" stroke-width="3"/>'
@@ -324,3 +324,20 @@ def decade():
     save("decade_2026_2035_animated.svg", svg(w, h, b, "How SFHEP-2026 helps students, institutions, industry and society from 2026 to 2035"))
 
 decade()
+
+
+# 13 -------------------------------------------------------------- chief advisor
+def advisor():
+    w, h = 1000, 160
+    b = (f'<g transform="translate(78,82)"><circle r="44" fill="{G}"/><circle r="44" fill="none" stroke="{S}" stroke-width="3">'
+         f'<animate attributeName="r" values="44;60" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>'
+         f'<text y="10" text-anchor="middle" font-size="26" font-weight="bold" fill="{W}">CSRP</text></g>'
+         f'<text x="150" y="48" font-size="15" fill="{SD}" font-weight="bold" letter-spacing="2">ALGOPROFESSOR CHIEF ADVISOR</text>'
+         f'<g clip-path="url(#tz)"><text x="150" y="84" font-size="30" font-weight="bold" fill="{N}">Dr. C.S.R. Prabhu <tspan font-size="19" fill="{G}">(Dr. Chivukula Sree Rama Prabhu)</tspan></text></g>'
+         f'<text x="150" y="114" font-size="16.5" fill="{N}" class="in" style="animation-delay:1.2s">Indian computer scientist and author · Former Director General,</text>'
+         f'<text x="150" y="136" font-size="16.5" fill="{N}" class="in" style="animation-delay:1.4s">National Informatics Centre (NIC), New Delhi (retired)</text>')
+    defs = ('<clipPath id="tz"><rect x="150" y="54" height="40" width="0"><animate attributeName="width" values="0;0;720;720" '
+            'keyTimes="0;.08;.45;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>')
+    save("chief_advisor.svg", svg(w, h, b, "AlgoProfessor Chief Advisor: Dr. C.S.R. Prabhu, former Director General, National Informatics Centre, New Delhi (retired)", defs))
+
+advisor()
