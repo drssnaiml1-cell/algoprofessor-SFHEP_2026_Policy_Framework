@@ -137,6 +137,26 @@ footer .tri{height:10px;margin-top:18px;background:linear-gradient(90deg,var(--s
 .fadeIn{animation:fi .5s ease-out both}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .node{cursor:pointer;transition:opacity .3s}
 .dim{opacity:.18}
+
+/* ---- founder profile card ---- */
+.pcard{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:28px;align-items:center;border:2px solid var(--n);border-radius:18px;padding:22px;margin-bottom:22px;background:linear-gradient(135deg,var(--st) 0%,#fff 45%,#fff 55%,var(--gt) 100%)}
+.pframe{position:relative;border-radius:16px;padding:5px;background:linear-gradient(180deg,var(--s) 0 33%,#fff 33% 66%,var(--g) 66% 100%);box-shadow:0 10px 30px rgba(0,0,128,.18);animation:pfl 6s ease-in-out infinite}
+.pframe img{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+.pframe::after{content:"";position:absolute;inset:5px;border-radius:12px;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);background-size:250% 100%;animation:psh 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes pfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes psh{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.pname{font-size:clamp(22px,3vw,32px);font-weight:bold;color:var(--n);margin:0;line-height:1.2}
+.pname span{color:var(--sd);font-size:.72em}
+.prole{margin:6px 0 14px;font-size:17px;color:var(--n)}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pchips span{border:1.5px solid var(--n);border-radius:16px;padding:4px 12px;font-size:14px;background:#fff;opacity:0;animation:fi .5s ease-out forwards}
+.pchips span:nth-child(3n+1){border-color:var(--s)}.pchips span:nth-child(3n+3){border-color:var(--g)}
+.pstats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pstats div{text-align:center;border-radius:12px;padding:10px 6px;background:#fff;border-top:4px solid var(--s)}
+.pstats div:nth-child(2n){border-top-color:var(--g)}
+.pstats b{display:block;font-size:26px;color:var(--n)}
+.pstats small{font-size:13px;color:var(--sd)}
+@media(max-width:760px){.pcard{grid-template-columns:1fr}.pstats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -177,7 +197,21 @@ footer .tri{height:10px;margin-top:18px;background:linear-gradient(90deg,var(--s
 
 <section id="leaders" class="rv">
  <h2>Policy leadership</h2>
- <img class="svg" src="assets/svg/policy_author.svg" alt="Policy author: Dr S Satyanarayana">
+ <div class="pcard">
+  <div class="pframe"><img src="assets/img/dr_s_satyanarayana.jpg" alt="Dr S Satyanarayana, Founder, CEO and Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions" loading="lazy"></div>
+  <div>
+   <p class="pname">Dr S Satyanarayana <span>Ph.D., PDF(AI), FARSC</span></p>
+   <p class="prole">Founder, CEO &amp; Chief Agentic AI Scientist, <b>AlgoProfessor AI R&amp;D Solutions</b>, Hyderabad<br>International Postdoctoral Research Co-Supervisor · NYUST (YunTech) &amp; NKUST, Taiwan<br><b style="color:var(--sd)">Author of the SFHEP-2026 Policy Framework</b></p>
+   <div class="pchips"><span style="animation-delay:.1s">Agentic AI</span><span style="animation-delay:.2s">AGI &amp; ASI</span><span style="animation-delay:.3s">Machine Learning</span><span style="animation-delay:.4s">Deep Learning</span><span style="animation-delay:.5s">Data Science</span><span style="animation-delay:.6s">Quantum AI</span><span style="animation-delay:.7s">Creator of AlgoLang</span></div>
+   <div class="pstats">
+    <div><b class="pc" data-to="22">0</b><small>years experience</small></div>
+    <div><b class="pc" data-to="75" data-suf="+">0</b><small>SCI / Scopus / IEEE papers</small></div>
+    <div><b class="pc" data-to="11" data-suf="+">0</b><small>patents</small></div>
+    <div><b class="pc" data-to="11">0</b><small>books</small></div>
+    <div><b class="pc" data-to="56">0</b><small>scholars mentored</small></div>
+   </div>
+  </div>
+ </div>
  <img class="svg" src="assets/svg/chief_advisor.svg" alt="AlgoProfessor Chief Advisor: Dr. C.S.R. Prabhu, former Director General, National Informatics Centre (NIC), New Delhi (retired)">
 </section>
 
@@ -591,6 +625,9 @@ $("vreplay").addEventListener("click",()=>run(cur));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(cur);vio.disconnect();}}),{threshold:.2});vio.observe($("viz"));
 })();
 
+
+/* ---- profile counters ---- */
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||"";let t0=null;function f(t){t0=t0||t;const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+(p===1?suf:"");if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}),{threshold:.1});document.querySelectorAll(".pc").forEach(e=>io.observe(e));})();
 /* ---------- hero, counters, scroll ---------- */
 const WD=["Learn by morning","Build by evening","Explore real problems","Assess real skill","Ship responsibly"];let wi=0;
 setInterval(()=>{wi=(wi+1)%WD.length;const s=$("rot");s.textContent=WD[wi];s.style.animation="none";void s.offsetWidth;s.style.animation="";},2600);
