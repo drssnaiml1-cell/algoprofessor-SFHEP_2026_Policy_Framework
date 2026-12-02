@@ -233,8 +233,7 @@ python3 tools/make_svgs.py                              # rebuild the animated S
 
 <p align="center">
   <img src="assets/algoprofessor-icon.png" alt="AlgoProfessor" width="56"><br>
-  <b>Dr S Satyanarayana</b><br>
-  Ph.D., PDF(AI), FARSC<br>
+  <b>Dr S Satyanarayana Ph.D., PDF(AI), FARSC</b><br>
   Founder, CEO & Chief Agentic AI Scientist, AlgoProfessor AI R&D Solutions<br><br>
   <b>Dr. C.S.R. Prabhu</b> (Dr. Chivukula Sree Rama Prabhu)<br>
   Computer Scientist and Author<br>

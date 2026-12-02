@@ -123,6 +123,20 @@ footer .tri{height:10px;margin-top:18px;background:linear-gradient(90deg,var(--s
 #top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:2px solid var(--n);background:var(--s);color:#fff;font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
 #top.show{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- policy visualiser ---- */
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.vt{border:2px solid var(--n);background:#fff;color:var(--n);border-radius:26px;padding:8px 16px;font-family:inherit;font-size:15px;cursor:pointer;transition:all .2s}
+.vt b{display:inline-block;min-width:26px;margin-right:4px;border-radius:12px;background:var(--st);color:var(--sd)}
+.vt.on{background:var(--n);color:#fff}.vt.on b{background:var(--s);color:#fff}
+.vstage{border:2px solid var(--n);border-radius:14px;overflow:hidden;background:#fff}
+.vhead{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:linear-gradient(90deg,var(--st),#fff 50%,var(--gt));border-bottom:2px solid var(--nt);font-weight:bold;font-size:19px}
+#vbox{padding:10px 12px 0}
+#vbox svg{width:100%;height:auto;display:block}
+.vcap{padding:10px 16px 14px;font-size:16px;min-height:52px;border-top:1px dashed var(--nt)}
+.vcap b{color:var(--sd)}
+.fadeIn{animation:fi .5s ease-out both}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.node{cursor:pointer;transition:opacity .3s}
+.dim{opacity:.18}
 </style>
 </head>
 <body>
@@ -156,7 +170,7 @@ footer .tri{height:10px;margin-top:18px;background:linear-gradient(90deg,var(--s
 </header>
 
 <nav><div class="wrap" id="nl">
- <a href="#leaders">Leadership</a><a href="#why">Why now</a><a href="#stack">Policy stack</a><a href="#layers">Three layers</a><a href="#explore">EXPLORE</a><a href="#marks">100 marks</a><a href="#arch">Architecture</a><a href="#maturity">Readiness</a><a href="#resources">Resources</a><a href="#decade">2026–2035</a><a href="#roadmap">Roadmap</a><a href="#kpi">KPIs</a><a href="#doc">Document</a><a href="#contact">Contact</a>
+ <a href="#leaders">Leadership</a><a href="#why">Why now</a><a href="#stack">Policy stack</a><a href="#viz">Visualiser</a><a href="#layers">Three layers</a><a href="#explore">EXPLORE</a><a href="#marks">100 marks</a><a href="#arch">Architecture</a><a href="#maturity">Readiness</a><a href="#resources">Resources</a><a href="#decade">2026–2035</a><a href="#roadmap">Roadmap</a><a href="#kpi">KPIs</a><a href="#doc">Document</a><a href="#contact">Contact</a>
 </div></nav>
 
 <main class="wrap">
@@ -186,6 +200,22 @@ footer .tri{height:10px;margin-top:18px;background:linear-gradient(90deg,var(--s
  <p class="lead">Select a policy to see its clauses and what it contributes to the system.</p>
  <div class="tabs" id="ptabs"></div>
  <div class="panel" id="ppanel"></div>
+</section>
+
+<section id="viz" class="rv">
+ <h2>Policy visualiser</h2>
+ <p class="lead">Each policy as a live, animated model. Select a policy; press <b>Replay</b> to run it again.</p>
+ <div class="vtabs" id="vtabs">
+  <button class="vt on" data-v="0"><b>I</b> Learn by Morning, Build by Evening</button>
+  <button class="vt" data-v="1"><b>II</b> EXPLORE</button>
+  <button class="vt" data-v="2"><b>III</b> Examination Reform</button>
+  <button class="vt" data-v="3"><b>IV</b> Enterprise Curriculum</button>
+ </div>
+ <div class="vstage">
+  <div class="vhead"><span id="vtitle"></span><button class="btn s" id="vreplay" style="padding:6px 16px;font-size:14px">↻ Replay</button></div>
+  <div id="vbox"></div>
+  <div class="vcap" id="vcap"></div>
+ </div>
 </section>
 
 <section id="layers" class="rv">
@@ -314,7 +344,7 @@ footer .tri{height:10px;margin-top:18px;background:linear-gradient(90deg,var(--s
 
 <footer>
  <img src="assets/algoprofessor-logo.png" alt="AlgoProfessor" style="height:60px"><br>
- <b>Dr S Satyanarayana</b><br>Ph.D., PDF(AI), FARSC<br>Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions<br><br>
+ <b>Dr S Satyanarayana Ph.D., PDF(AI), FARSC</b><br>Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions<br><br>
  <b>Dr. C.S.R. Prabhu</b> (Dr. Chivukula Sree Rama Prabhu)<br>Computer Scientist and Author<br>Chief Advisor, AlgoProfessor · Former Director General, National Informatics Centre (NIC), New Delhi (Retd.)<br><br>
  Dr. S. Satyanarayana Policy Consulting · <a href="https://www.policies.algoprofessor.com">www.policies.algoprofessor.com</a>
  <div class="tri"></div>
@@ -404,6 +434,162 @@ function res(){const N=+$("rN").value||0,Y=+$("rY").value||0,W=+$("rW").value||0
 (function(){const yrs=["2027–28","2028–29","2029–30","2030–31","2031–32","2032–33","2033–34","2034–35"];let c=0;
  $("cum").innerHTML=yrs.map((y,i)=>{c+=i===0?120:960;return `<div style="flex:1;text-align:center;font-size:13px"><b>${c.toLocaleString("en-IN")}</b><div class="cb" data-h="${c/6840*170}" style="height:0;background:${i===0?"var(--s)":"var(--g)"};border-radius:6px 6px 0 0;transition:height 1.2s ${i*0.12}s"></div>${y}</div>`}).join("");
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".cb").forEach(b=>b.style.height=b.dataset.h+"px");o.disconnect();}}));o.observe($("cum"));})();
+
+/* ================= POLICY VISUALISER ================= */
+(function(){
+const NS="http://www.w3.org/2000/svg",C={s:"#FF9933",sd:"#C8650A",g:"#138808",n:"#000080",st:"#FFF1E3",gt:"#E7F4E5",nt:"#EBEBF7",w:"#fff"};
+const box=$("vbox"),cap=$("vcap"),ttl=$("vtitle");let timers=[],raf=null,cur=0;
+function clear(){timers.forEach(clearTimeout);timers=[];if(raf)cancelAnimationFrame(raf);raf=null;box.innerHTML="";}
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;(parent||null)&&parent.appendChild(e);return e;}
+function svg(w,h){const s=el("svg",{viewBox:`0 0 ${w} ${h}`,"font-family":"Times New Roman, serif"});box.appendChild(s);return s;}
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const say=h=>{cap.innerHTML=h;cap.classList.remove("fadeIn");void cap.offsetWidth;cap.classList.add("fadeIn");};
+
+/* ---------- Policy I: the day and the week ---------- */
+function v1(){
+ ttl.textContent="Policy I · one day, then one week";
+ const s=svg(1000,330);
+ const segs=[["9:00","11:00","Foundation · theory","concept note",C.st,C.s,C.n],["11:00","1:00","Application · lab","tested code",C.w,C.n,C.n],["1:00","2:00","Lunch","",C.nt,"#9999bb","#555"],["2:00","5:00","Real-Time Product · studio","deployed feature",C.g,C.g,C.w]];
+ const hours=[2,2,1,3],x0=60,W=880;let x=x0;const rects=[];
+ el("text",{x:60,y:34,"font-size":18,"font-weight":"bold",fill:C.n},s,"A teaching day (9 AM – 5 PM)");
+ segs.forEach((g,i)=>{const w=W*hours[i]/8;const r=el("rect",{x,y:50,width:w-4,height:70,rx:8,fill:g[4],stroke:g[5],"stroke-width":2.5},s);
+  el("text",{x:x+w/2-2,y:82,"text-anchor":"middle","font-size":16,"font-weight":"bold",fill:g[6]},s,g[2]);
+  el("text",{x:x+w/2-2,y:104,"text-anchor":"middle","font-size":13,fill:g[6]},s,g[3]?("output: "+g[3]):"");
+  el("text",{x,y:140,"font-size":12,fill:C.n},s,g[0]);rects.push([x,w]);x+=w;});
+ el("text",{x:x0+W,y:140,"font-size":12,fill:C.n,"text-anchor":"end"},s,"5:00 PM");
+ const cursor=el("line",{x1:x0,y1:44,x2:x0,y2:126,stroke:C.sd,"stroke-width":4},s);
+ const dot=el("circle",{cx:x0,cy:44,r:7,fill:C.sd},s);
+ /* product build bar */
+ el("text",{x:60,y:178,"font-size":15,"font-weight":"bold",fill:C.n},s,"Student's product (EXPLORE problem)");
+ el("rect",{x:60,y:188,width:880,height:18,rx:9,fill:C.nt},s);
+ const bar=el("rect",{x:60,y:188,width:0,height:18,rx:9,fill:C.g},s);
+ /* week */
+ el("text",{x:60,y:245,"font-size":15,"font-weight":"bold",fill:C.n},s,"The week: same-day loop, Friday Demo Day");
+ const days=["Mon","Tue","Wed","Thu","Fri"],dc=[];
+ days.forEach((d,i)=>{const cx=110+i*190;const c=el("circle",{cx,cy:290,r:26,fill:C.w,stroke:i===4?C.s:C.n,"stroke-width":3},s);
+  el("text",{x:cx,y:296,"text-anchor":"middle","font-size":15,"font-weight":"bold",fill:C.n},s,d);dc.push(c);
+  if(i<4)el("line",{x1:cx+28,y1:290,x2:cx+160,y2:290,stroke:C.nt,"stroke-width":3},s);});
+ const T=9000,t0=performance.now();let lastDay=-1;
+ function step(t){const p=((t-t0)%T)/T;const cx=x0+W*p;cursor.setAttribute("x1",cx);cursor.setAttribute("x2",cx);dot.setAttribute("cx",cx);
+  const seg=rects.findIndex(([a,w])=>cx>=a&&cx<a+w);
+  const msgs=["<b>Foundation:</b> principles and reasons; a concept note is written.","<b>Application:</b> the concept is practised on real data; tests run in CI.","<b>Lunch.</b>","<b>Real-Time Product:</b> the concept becomes a feature in the student's own product, used by a real person."];
+  if(seg!==v1.seg){v1.seg=seg;if(seg>=0)say(msgs[seg]);}
+  const studio=rects[3];bar.setAttribute("width",Math.max(0,Math.min(1,(cx-studio[0])/studio[1]))*880*((v1.day||0)+1)/5);
+  const day=Math.floor((t-t0)/T)%5; if(day!==lastDay){lastDay=day;v1.day=day;dc.forEach((c,i)=>{c.setAttribute("fill",i<day?C.gt:(i===day?(i===4?C.s:C.st):C.w));});
+   if(day===4)later(()=>say("<b>Friday Demo Day:</b> five-minute public demo; feedback feeds Monday's work."),T*0.92);}
+  raf=requestAnimationFrame(step);}
+ v1.seg=null;v1.day=0;raf=requestAnimationFrame(step);
+}
+
+/* ---------- Policy II: climbing the ladder ---------- */
+function v2(){
+ ttl.textContent="Policy II · eight semesters, eight unique problems";
+ const s=svg(1000,360);
+ const lens=[["Industry",C.s],["Village",C.g],["State",C.sd],["National",C.n],["SDG","#0E6B06"]];
+ const E=["Community digitisation","Public services","AI for social good","Predictive engine","Data pipeline","Conversational AI","Embodied AI","Capstone product"];
+ const lensOf=[1,2,4,0,2,3,4,0];
+ /* register */
+ el("rect",{x:730,y:20,width:250,height:320,rx:10,fill:C.w,stroke:C.n,"stroke-width":2},s);
+ el("rect",{x:730,y:20,width:250,height:34,rx:10,fill:C.n},s);
+ el("text",{x:855,y:43,"text-anchor":"middle","font-size":15,"font-weight":"bold",fill:C.w},s,"Central Exploration Register");
+ const lensY={};lens.forEach((l,i)=>{const y=72+i*0;});
+ /* lens chips */
+ const chips=lens.map((l,i)=>{const g=el("g",{},s);el("rect",{x:20+i*136,y:14,width:126,height:30,rx:15,fill:C.w,stroke:l[1],"stroke-width":2.5},g);
+  el("text",{x:83+i*136,y:34,"text-anchor":"middle","font-size":14,"font-weight":"bold",fill:l[1]},g,l[0]);return g;});
+ /* steps */
+ const steps=[];for(let i=0;i<8;i++){const x=20+i*86,h=62+i*27,y=330-h;
+  const r=el("rect",{x,y,width:80,height:h,rx:6,fill:C.w,stroke:[C.s,C.n,C.g][i%3],"stroke-width":2.5},s);
+  el("text",{x:x+40,y:y+22,"text-anchor":"middle","font-size":16,"font-weight":"bold",fill:C.n},s,"E"+(i+1));
+  el("text",{x:x+40,y:y+40,"text-anchor":"middle","font-size":11,fill:C.n},s,"Sem "+["I","II","III","IV","V","VI","VII","VIII"][i]);steps.push([r,x,y]);}
+ const av=el("circle",{cx:60,cy:330,r:12,fill:C.sd,stroke:C.n,"stroke-width":2},s);
+ const cnt=el("text",{x:855,y:325,"text-anchor":"middle","font-size":15,"font-weight":"bold",fill:C.g},s,"Projects: 0 / 8 · duplicates: 0");
+ let k=0;
+ function go(){if(k>=8){say("<b>Graduation:</b> eight public projects, eight distinct real problems, one portfolio and an eight-project CV.");return;}
+  const [r,x,y]=steps[k],L=lens[lensOf[k]];
+  chips.forEach((c,i)=>c.setAttribute("opacity",i===lensOf[k]?1:.35));
+  const fly=el("circle",{cx:83+lensOf[k]*136,cy:44,r:8,fill:L[1]},s);
+  fly.animate([{transform:"translate(0,0)"},{transform:`translate(${x+40-(83+lensOf[k]*136)}px,${y-44}px)`}],{duration:700,easing:"ease-in-out",fill:"forwards"});
+  later(()=>{fly.remove();r.setAttribute("fill",L[1]===C.n?"#dfe0f5":(L[1]===C.g||L[1]==="#0E6B06"?C.gt:C.st));
+   av.animate([{cx:av.getAttribute("cx"),cy:av.getAttribute("cy")}],{duration:1});av.setAttribute("cx",x+40);av.setAttribute("cy",y-14);
+   const id=`SEM${k+1}_2027_21AD045_${E[k].split(" ")[0]}`;
+   const t=el("text",{x:742,y:76+k*29,"font-size":12,fill:C.n,opacity:0},s,`✓ ${id}`);t.animate([{opacity:0},{opacity:1}],{duration:400,fill:"forwards"});
+   cnt.textContent=`Projects: ${k+1} / 8 · duplicates: 0`;
+   say(`<b>Semester ${["I","II","III","IV","V","VI","VII","VIII"][k]} · E${k+1} ${E[k]}</b> — problem drawn from the <b>${L[0]}</b> lens, logged once in the register and never reissued.`);
+   k++;later(go,1300);},750);}
+ later(go,500);
+}
+
+/* ---------- Policy III: scoring a student ---------- */
+function v3(){
+ ttl.textContent="Policy III · scoring one student (100 marks)";
+ const s=svg(1000,330);
+ const comp=[["A. Skill Mastery Labs",25,C.s],["B. Kaggle & Competitions",15,C.n],["C. Industry Evaluation",10,"#0E6B06"],["D. Hackathon & Product",50,C.g]];
+ const prof=[Math.round(25*(.6+Math.random()*.35)),Math.round(15*(.5+Math.random()*.45)),Math.round(10*(.6+Math.random()*.35)),Math.round(50*(.35+Math.random()*.6))];
+ const bars=comp.map((c,i)=>{const y=30+i*62;el("text",{x:20,y:y+22,"font-size":16,"font-weight":"bold",fill:C.n},s,c[0]);
+  el("rect",{x:270,y:y+6,width:420,height:24,rx:12,fill:C.nt},s);
+  const b=el("rect",{x:270,y:y+6,width:0,height:24,rx:12,fill:c[2]},s);
+  const t=el("text",{x:700,y:y+24,"font-size":16,"font-weight":"bold",fill:C.n},s,`0 / ${c[1]}`);return [b,t];});
+ /* total ring */
+ const R=70,cx=860,cy=140,Cc=2*Math.PI*R;
+ el("circle",{cx,cy,r:R,fill:"none",stroke:C.nt,"stroke-width":16},s);
+ const ring=el("circle",{cx,cy,r:R,fill:"none",stroke:C.s,"stroke-width":16,"stroke-dasharray":Cc,"stroke-dashoffset":Cc,transform:`rotate(-90 ${cx} ${cy})`,"stroke-linecap":"round"},s);
+ const tot=el("text",{x:cx,y:cy+12,"text-anchor":"middle","font-size":38,"font-weight":"bold",fill:C.n},s,"0");
+ el("text",{x:cx,y:cy+36,"text-anchor":"middle","font-size":12,fill:C.sd},s,"OUT OF 100");
+ const g1=el("text",{x:20,y:300,"font-size":16,fill:C.n},s,"Gate 1: total ≥ 40");
+ const g2=el("text",{x:260,y:300,"font-size":16,fill:C.n},s,"Gate 2: Component D ≥ 20");
+ const gr=el("text",{x:860,y:300,"text-anchor":"middle","font-size":22,"font-weight":"bold",fill:C.sd},s,"");
+ let total=0;
+ prof.forEach((v,i)=>later(()=>{const [b,t]=bars[i];b.animate([{width:0},{width:420*v/comp[i][1]}],{duration:900,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
+  b.setAttribute("width",420*v/comp[i][1]);t.textContent=`${v} / ${comp[i][1]}`;total+=v;tot.textContent=total;
+  ring.style.transition="stroke-dashoffset .9s";ring.setAttribute("stroke-dashoffset",Cc*(1-total/100));
+  say(`<b>${comp[i][0]}</b>: ${v} of ${comp[i][1]} marks from demonstrated skill.`);},400+i*1100));
+ later(()=>{const ok1=total>=40,ok2=prof[3]>=20;g1.textContent=(ok1?"✓ ":"✗ ")+"Gate 1: total ≥ 40";g1.setAttribute("fill",ok1?C.g:C.sd);
+  g2.textContent=(ok2?"✓ ":"✗ ")+"Gate 2: Component D ≥ 20";g2.setAttribute("fill",ok2?C.g:C.sd);
+  const pass=ok1&&ok2,gd=!pass?"F":total>=90?"O":total>=80?"A+":total>=70?"A":total>=60?"B+":total>=55?"B":total>=50?"C":"P";
+  ring.setAttribute("stroke",pass?C.g:C.s);gr.textContent=`Grade ${gd} · ${pass?"Passed":"Not passed"}`;gr.setAttribute("fill",pass?C.g:C.sd);
+  say(`<b>Result:</b> ${total}/100, grade ${gd}. Press <b>Replay</b> to score another (randomly simulated) student.`);},400+4*1100+300);
+}
+
+/* ---------- Policy IV: courses to careers ---------- */
+function v4(){
+ ttl.textContent="Policy IV · languages → AI courses → careers (click a role)";
+ const s=svg(1000,380);
+ const langs=["Python","Go","Rust","Scala","Java"];
+ const ai=[["101","AI"],["102","ML"],["103","DL"],["104","RL"],["105","CV"],["106","LLMs"],["107","Agentic"],["108","GenAI"],["109","Data Eng"],["110","Trustworthy"],["111","Quantum"],["112","Edge AI"],["113","Physical AI"],["114","AI Security"],["115","Blockchain"],["116","FDE"]];
+ const roles=[["AI / ML Engineer",["101","102","103","109"],["Python"]],["LLM & GenAI Engineer",["103","106","108"],["Python"]],["Agentic AI Engineer",["106","107","110"],["Python","Go"]],["Forward Deployed Engineer",["116","107","106","109"],["Python","Java"]],["Data / MLOps Engineer",["109","102"],["Python","Scala"]],["CV & Edge AI Engineer",["103","105","112"],["Python","Rust"]],["Robotics / Physical AI",["104","105","113"],["Rust","Python"]],["AI Security Engineer",["110","114"],["Rust","Go","Python"]]];
+ const pos={};
+ el("text",{x:10,y:322,"font-size":13,"font-weight":"bold",fill:C.sd},s,"IV-B LANGUAGES");
+ langs.forEach((l,i)=>{const x=150+i*170;pos[l]=[x,352];const g=el("g",{class:"node","data-k":l},s);
+  el("rect",{x:x-62,y:336,width:124,height:32,rx:16,fill:C.st,stroke:C.s,"stroke-width":2.5},g);el("text",{x,y:357,"text-anchor":"middle","font-size":15,"font-weight":"bold",fill:C.n},g,l);});
+ el("text",{x:10,y:160,"font-size":13,"font-weight":"bold",fill:C.n},s,"IV-A AI COURSES");
+ ai.forEach((a,i)=>{const row=i<8?0:1,col=i%8,x=70+col*120,y=row?232:186;pos[a[0]]=[x,y];
+  const col2=i<10?C.n:(i<15?"#4a4ab0":C.g);const g=el("g",{class:"node","data-k":a[0]},s);
+  el("rect",{x:x-54,y:y-16,width:108,height:32,rx:6,fill:C.w,stroke:col2,"stroke-width":2},g);
+  el("text",{x,y:y+5,"text-anchor":"middle","font-size":12.5,"font-weight":"bold",fill:C.n},g,`${a[0]} ${a[1]}`);});
+ el("text",{x:10,y:24,"font-size":13,"font-weight":"bold",fill:C.g},s,"CAREERS");
+ const rnodes=roles.map((r,i)=>{const x=70+i*122,y=60;pos["R"+i]=[x,y];const g=el("g",{class:"node","data-r":i,style:"cursor:pointer"},s);
+  el("rect",{x:x-58,y:y-24,width:116,height:48,rx:8,fill:C.gt,stroke:C.g,"stroke-width":2},g);
+  const parts=r[0].split(" ");const l1=parts.slice(0,Math.ceil(parts.length/2)).join(" "),l2=parts.slice(Math.ceil(parts.length/2)).join(" ");
+  el("text",{x,y:y-3,"text-anchor":"middle","font-size":12,"font-weight":"bold",fill:C.n},g,l1);el("text",{x,y:y+13,"text-anchor":"middle","font-size":12,"font-weight":"bold",fill:C.n},g,l2);return g;});
+ const lines=el("g",{},s);s.insertBefore(lines,s.firstChild);
+ function show(ri){lines.innerHTML="";const r=roles[ri];const keep=new Set([...r[1],...r[2],"R"+ri]);
+  s.querySelectorAll(".node").forEach(n=>{const k=n.dataset.k||("R"+n.dataset.r);n.classList.toggle("dim",!keep.has(k));});
+  const [rx,ry]=pos["R"+ri];
+  r[1].forEach((c,j)=>{const [x,y]=pos[c];const L=el("path",{d:`M${rx} ${ry+24} C ${rx} ${ry+80}, ${x} ${y-70}, ${x} ${y-16}`,fill:"none",stroke:C.g,"stroke-width":3},lines);
+   const len=L.getTotalLength();L.style.strokeDasharray=len;L.style.strokeDashoffset=len;L.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:700,delay:j*120,fill:"forwards"});
+   r[2].forEach(lg=>{const [lx,ly]=pos[lg];const M=el("path",{d:`M${x} ${y+16} C ${x} ${y+70}, ${lx} ${ly-70}, ${lx} ${ly-16}`,fill:"none",stroke:C.s,"stroke-width":2,"stroke-dasharray":"6 5",opacity:.85},lines);
+    M.animate([{opacity:0},{opacity:.85}],{duration:500,delay:500+j*120,fill:"forwards"});});});
+  say(`<b>${r[0]}</b>: core AI courses ${r[1].map(c=>"EAI-"+c).join(", ")}; primary language${r[2].length>1?"s":""} ${r[2].join(", ")}.`);}
+ rnodes.forEach((g,i)=>g.addEventListener("click",()=>{timers.forEach(clearTimeout);timers=[];show(i);}));
+ let i=0;(function cycle(){show(i);i=(i+1)%roles.length;later(cycle,3200);})();
+}
+
+const V=[v1,v2,v3,v4];
+function run(i){cur=i;clear();document.querySelectorAll(".vt").forEach(b=>b.classList.toggle("on",+b.dataset.v===i));V[i]();}
+document.querySelectorAll(".vt").forEach(b=>b.addEventListener("click",()=>run(+b.dataset.v)));
+$("vreplay").addEventListener("click",()=>run(cur));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(cur);vio.disconnect();}}),{threshold:.2});vio.observe($("viz"));
+})();
 
 /* ---------- hero, counters, scroll ---------- */
 const WD=["Learn by morning","Build by evening","Explore real problems","Assess real skill","Ship responsibly"];let wi=0;

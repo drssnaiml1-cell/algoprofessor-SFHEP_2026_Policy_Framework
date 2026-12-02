@@ -268,17 +268,16 @@ def roadmap():
 
 # 11 -------------------------------------------------------------- author + contact
 def author():
-    w, h = 1000, 170
-    b = (f'<g transform="translate(78,88)"><circle r="44" fill="{N}"/><circle r="44" fill="none" stroke="{S}" stroke-width="3">'
+    w, h = 1000, 150
+    b = (f'<g transform="translate(78,76)"><circle r="44" fill="{N}"/><circle r="44" fill="none" stroke="{S}" stroke-width="3">'
          f'<animate attributeName="r" values="44;60" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>'
          f'<text y="11" text-anchor="middle" font-size="30" font-weight="bold" fill="{S}">SS</text></g>'
-         f'<text x="150" y="44" font-size="14" fill="{G}" font-weight="bold" letter-spacing="2">POLICY AUTHOR</text>'
-         f'<g clip-path="url(#ty)"><text x="150" y="80" font-size="30" font-weight="bold" fill="{N}">Dr S Satyanarayana</text></g>'
-         f'<text x="150" y="110" font-size="19" font-weight="bold" fill="{SD}" class="in" style="animation-delay:1s">Ph.D., PDF(AI), FARSC</text>'
-         f'<text x="150" y="138" font-size="17" fill="{N}" class="in" style="animation-delay:1.3s">Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions</text>')
-    defs = ('<clipPath id="ty"><rect x="150" y="50" height="40" width="0"><animate attributeName="width" values="0;0;420;420" '
+         f'<text x="150" y="46" font-size="14" fill="{G}" font-weight="bold" letter-spacing="2">POLICY AUTHOR</text>'
+         f'<g clip-path="url(#ty)"><text x="150" y="84" font-size="30" font-weight="bold" fill="{N}">Dr S Satyanarayana <tspan font-size="22" fill="{SD}">Ph.D., PDF(AI), FARSC</tspan></text></g>'
+         f'<text x="150" y="118" font-size="17" fill="{N}" class="in" style="animation-delay:1.2s">Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions</text>')
+    defs = ('<clipPath id="ty"><rect x="150" y="54" height="40" width="0"><animate attributeName="width" values="0;0;640;640" '
             'keyTimes="0;.08;.45;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>')
-    save("policy_author.svg", svg(w, h, b, "Policy author: Dr S Satyanarayana, Ph.D., PDF(AI), FARSC, Founder, CEO and Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions", defs))
+    save("policy_author.svg", svg(w, h, b, "Policy author: Dr S Satyanarayana Ph.D., PDF(AI), FARSC, Founder, CEO and Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions", defs))
 
 
 def contact():
