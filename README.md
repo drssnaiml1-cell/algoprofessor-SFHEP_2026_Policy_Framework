@@ -231,9 +231,11 @@ python3 tools/make_svgs.py                              # rebuild the animated S
 
 <p align="center">
   <img src="assets/algoprofessor-icon.png" alt="AlgoProfessor" width="56"><br>
-  <b>Dr S Satyanarayana</b> Ph.D., PDF(AI), FARSC<br>
-  Founder, CEO & Chief Agentic AI Scientist, AlgoProfessor · Dr. S. Satyanarayana Policy Consulting<br><br>
-  <b>AlgoProfessor Chief Advisor:</b> Dr. C.S.R. Prabhu (Dr. Chivukula Sree Rama Prabhu)<br>
-  Former Director General, National Informatics Centre (NIC), New Delhi (retired)<br><br>
+  <b>Dr S Satyanarayana</b><br>
+  Ph.D., PDF(AI), FARSC<br>
+  Founder, CEO & Chief Agentic AI Scientist, AlgoProfessor AI R&D Solutions<br><br>
+  <b>Dr. C.S.R. Prabhu</b> (Dr. Chivukula Sree Rama Prabhu)<br>
+  Computer Scientist and Author<br>
+  Chief Advisor, AlgoProfessor · Former Director General, National Informatics Centre (NIC), New Delhi (Retd.)<br><br>
   <a href="https://www.policies.algoprofessor.com">www.policies.algoprofessor.com</a> · <a href="mailto:ceo@algoprofessor.com">ceo@algoprofessor.com</a>
 </p>

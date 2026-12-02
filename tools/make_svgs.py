@@ -268,16 +268,17 @@ def roadmap():
 
 # 11 -------------------------------------------------------------- author + contact
 def author():
-    w, h = 1000, 150
-    b = (f'<g transform="translate(78,76)"><circle r="44" fill="{N}"/><circle r="44" fill="none" stroke="{S}" stroke-width="3">'
+    w, h = 1000, 170
+    b = (f'<g transform="translate(78,88)"><circle r="44" fill="{N}"/><circle r="44" fill="none" stroke="{S}" stroke-width="3">'
          f'<animate attributeName="r" values="44;60" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>'
          f'<text y="11" text-anchor="middle" font-size="30" font-weight="bold" fill="{S}">SS</text></g>'
-         f'<text x="150" y="50" font-size="15" fill="{G}" font-weight="bold" letter-spacing="2">POLICY AUTHOR</text>'
-         f'<g clip-path="url(#ty)"><text x="150" y="86" font-size="30" font-weight="bold" fill="{N}">Dr S Satyanarayana <tspan font-size="20" fill="{SD}">Ph.D., PDF(AI), FARSC</tspan></text></g>'
-         f'<text x="150" y="116" font-size="17" fill="{N}" class="in" style="animation-delay:1.2s">Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor · Dr. S. Satyanarayana Policy Consulting</text>')
-    defs = ('<clipPath id="ty"><rect x="150" y="56" height="40" width="0"><animate attributeName="width" values="0;0;640;640" '
+         f'<text x="150" y="44" font-size="14" fill="{G}" font-weight="bold" letter-spacing="2">POLICY AUTHOR</text>'
+         f'<g clip-path="url(#ty)"><text x="150" y="80" font-size="30" font-weight="bold" fill="{N}">Dr S Satyanarayana</text></g>'
+         f'<text x="150" y="110" font-size="19" font-weight="bold" fill="{SD}" class="in" style="animation-delay:1s">Ph.D., PDF(AI), FARSC</text>'
+         f'<text x="150" y="138" font-size="17" fill="{N}" class="in" style="animation-delay:1.3s">Founder, CEO &amp; Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions</text>')
+    defs = ('<clipPath id="ty"><rect x="150" y="50" height="40" width="0"><animate attributeName="width" values="0;0;420;420" '
             'keyTimes="0;.08;.45;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>')
-    save("policy_author.svg", svg(w, h, b, "Policy author: Dr S Satyanarayana", defs))
+    save("policy_author.svg", svg(w, h, b, "Policy author: Dr S Satyanarayana, Ph.D., PDF(AI), FARSC, Founder, CEO and Chief Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions", defs))
 
 
 def contact():
@@ -328,16 +329,16 @@ decade()
 
 # 13 -------------------------------------------------------------- chief advisor
 def advisor():
-    w, h = 1000, 160
-    b = (f'<g transform="translate(78,82)"><circle r="44" fill="{G}"/><circle r="44" fill="none" stroke="{S}" stroke-width="3">'
+    w, h = 1000, 170
+    b = (f'<g transform="translate(78,88)"><circle r="44" fill="{G}"/><circle r="44" fill="none" stroke="{S}" stroke-width="3">'
          f'<animate attributeName="r" values="44;60" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>'
          f'<text y="10" text-anchor="middle" font-size="26" font-weight="bold" fill="{W}">CSRP</text></g>'
-         f'<text x="150" y="48" font-size="15" fill="{SD}" font-weight="bold" letter-spacing="2">ALGOPROFESSOR CHIEF ADVISOR</text>'
-         f'<g clip-path="url(#tz)"><text x="150" y="84" font-size="30" font-weight="bold" fill="{N}">Dr. C.S.R. Prabhu <tspan font-size="19" fill="{G}">(Dr. Chivukula Sree Rama Prabhu)</tspan></text></g>'
-         f'<text x="150" y="114" font-size="16.5" fill="{N}" class="in" style="animation-delay:1.2s">Indian computer scientist and author · Former Director General,</text>'
-         f'<text x="150" y="136" font-size="16.5" fill="{N}" class="in" style="animation-delay:1.4s">National Informatics Centre (NIC), New Delhi (retired)</text>')
-    defs = ('<clipPath id="tz"><rect x="150" y="54" height="40" width="0"><animate attributeName="width" values="0;0;720;720" '
+         f'<text x="150" y="44" font-size="14" fill="{SD}" font-weight="bold" letter-spacing="2">CHIEF ADVISOR</text>'
+         f'<g clip-path="url(#tz)"><text x="150" y="80" font-size="30" font-weight="bold" fill="{N}">Dr. C.S.R. Prabhu <tspan font-size="18" font-weight="normal">(Dr. Chivukula Sree Rama Prabhu)</tspan></text></g>'
+         f'<text x="150" y="110" font-size="19" font-weight="bold" fill="{G}" class="in" style="animation-delay:1s">Computer Scientist and Author</text>'
+         f'<text x="150" y="138" font-size="17" fill="{N}" class="in" style="animation-delay:1.3s">Chief Advisor, AlgoProfessor · Former Director General, National Informatics Centre (NIC), New Delhi (Retd.)</text>')
+    defs = ('<clipPath id="tz"><rect x="150" y="50" height="40" width="0"><animate attributeName="width" values="0;0;720;720" '
             'keyTimes="0;.08;.45;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>')
-    save("chief_advisor.svg", svg(w, h, b, "AlgoProfessor Chief Advisor: Dr. C.S.R. Prabhu, former Director General, National Informatics Centre, New Delhi (retired)", defs))
+    save("chief_advisor.svg", svg(w, h, b, "Chief Advisor: Dr. C.S.R. Prabhu, Computer Scientist and Author, Chief Advisor AlgoProfessor, former Director General, NIC, New Delhi (Retd.)", defs))
 
 advisor()
