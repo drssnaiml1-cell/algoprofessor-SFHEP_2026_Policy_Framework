@@ -448,6 +448,31 @@ Analytics & Marks and evidence & Attainment, indices and KPIs & Dashboards; accr
 \end{longtable}}
 \end{center}
 
+\subsection{Closed-loop control model}
+SFHEP-2026 operates as a \emph{closed-loop feedback control system}. The \emph{set-point} $r(t)$ is the target competency profile derived from the skill horizon; the \emph{measured output} $y(t)$ is the cohort's verified skill, reported as the Skill Attainment Index and CO attainment. The Policy Cell acts as the \emph{controller}, computing the error $e(t) = r(t) - y(t)$ each semester and adjusting the \emph{actuators} (the five engines). Technology shifts and cohort variance enter as \emph{disturbances} $d(t)$; the Digital Evidence Platform is the \emph{sensor}. Because the loop is closed every semester, the framework self-corrects rather than drifting out of date.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[node distance=0.9cm and 0.85cm,sum/.style={circle,draw=Navy,line width=1.1pt,fill=white,minimum size=0.75cm,inner sep=0pt}]
+  \node[bst,minimum width=2.35cm,minimum height=1.25cm,text width=2.2cm] (r) {\textbf{Set-point} $r(t)$\\\footnotesize target competency profile};
+  \node[sum,right=0.7cm of r] (j) {$\Sigma$};
+  \node[bn,right=0.7cm of j,minimum width=2.35cm,minimum height=1.25cm,text width=2.2cm] (c) {Controller\\\footnotesize\mdseries Policy Cell:\\re-tune rubrics, problems, units};
+  \node[bs,text=Navy,right=0.6cm of c,minimum width=2.35cm,minimum height=1.25cm,text width=2.2cm] (act) {Actuators\\\footnotesize\mdseries five engines (Policies I--IV, M1)};
+  \node[bg,right=0.6cm of act,minimum width=2.35cm,minimum height=1.25cm,text width=2.2cm] (p) {Plant\\\footnotesize\mdseries student cohort learning process};
+  \node[right=0.6cm of p,font=\small,text=Navy,align=center] (y) {$y(t)$\\\footnotesize SAI, CO\\\footnotesize attainment};
+  \node[bgt,below=1.1cm of act,minimum width=6.0cm,minimum height=1.0cm,text width=5.8cm] (s) {\textbf{Sensor:} Digital Evidence Platform \& analytics\\\footnotesize commits, tests, rubrics, ratings $\rightarrow$ $\hat{y}(t)$};
+  \node[above=0.8cm of p,font=\small,text=SaffronDk,align=center] (d) {$d(t)$: technology shifts,\\cohort variance};
+  \draw[a] (r) -- node[above,font=\scriptsize]{$+$} (j);
+  \draw[a] (j) -- node[above,font=\scriptsize]{$e(t)$} (c);
+  \draw[a] (c) -- node[above,font=\scriptsize]{$u(t)$} (act);
+  \draw[a] (act) -- (p);
+  \draw[a] (p) -- (y);
+  \draw[as] (d) -- (p);
+  \draw[ag] ($(p.east)!0.5!(y.west)$) |- (s.east);
+  \draw[ag] (s.west) -| node[pos=0.85,left,font=\scriptsize,text=IGreen]{$-\hat{y}(t)$} (j.south);
+\end{tikzpicture}
+\figcap{SFHEP-2026 as a closed-loop control system: $e(t)=r(t)-\hat{y}(t)$ is computed every semester and drives corrective action.}
+\end{minipage}\end{center}
+
 \section{Theory of Change}
 \begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.32cm]
@@ -624,6 +649,51 @@ Leaderboard band marks: $B_{i2} = 5$ if rank $\le$ top 10\%, 4 if $\le$ 25\%, 3 
 \item \textbf{Moderation:} an external examiner reviews the top, bottom and borderline bands.
 \end{itemize}
 
+\subsection{Inter-rater reliability workflow}
+Judgement-based elements (D3--D7) are scored through a reliability protocol. Raters first \emph{calibrate} on anchor samples; agreement is checked with a weighted Cohen's $\kappa$ (or an intraclass correlation coefficient for continuous scores); only then does independent live scoring begin. Discrepancies above a tolerance threshold trigger \emph{reconciliation}, and a stratified sample is \emph{moderated} externally.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[node distance=0.55cm,dec/.style={diamond,draw=SaffronDk,line width=1pt,fill=SaffronT,aspect=2.2,inner sep=1pt,font=\footnotesize,text=Navy,align=center}]
+  \node[bn,minimum width=3.0cm] (s) {Rubric \& anchors\\published (week 1)};
+  \node[b,right=0.6cm of s,minimum width=3.0cm] (cal) {Joint calibration\\on 2 anchor projects};
+  \node[dec,right=0.6cm of cal] (k) {weighted\\$\kappa \ge 0.6$?};
+  \node[b,right=0.6cm of k,minimum width=3.0cm] (ind) {Independent\\blind scoring};
+  \node[dec,below=0.8cm of ind] (dif) {$|\Delta| > 20\%$\\of max?};
+  \node[bs,left=0.6cm of dif,minimum width=3.0cm] (rec) {Reconciliation\\meeting};
+  \node[bgt,left=0.6cm of rec,minimum width=3.0cm] (mod) {External moderation\\(top, bottom, borderline)};
+  \node[bg,left=0.6cm of mod,minimum width=2.6cm] (pub) {Publish \&\\archive};
+  \draw[a] (s)--(cal); \draw[a] (cal)--(k);
+  \draw[a] (k)-- node[above,font=\scriptsize]{yes} (ind);
+  \draw[as] (k.north) -- ++(0,0.55) -| node[pos=0.25,above,font=\scriptsize,text=SaffronDk]{no: re-train on rubric} (cal.north);
+  \draw[a] (ind)--(dif);
+  \draw[a] (dif)-- node[above,font=\scriptsize]{yes} (rec);
+  \draw[a] (dif.south) -- ++(0,-0.45) -| node[pos=0.25,below,font=\scriptsize]{no} (mod.south);
+  \draw[a] (rec)--(mod); \draw[a] (mod)--(pub);
+\end{tikzpicture}
+\figcap{Inter-rater reliability protocol with calibration gate, tolerance check, reconciliation and moderation.}
+\end{minipage}\end{center}
+
+\subsection{Hackathon examination sequence}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2.75cm,y=-0.62cm,msg/.style={-{Stealth[length=2.2mm]},line width=0.9pt,color=Navy},lbl/.style={font=\scriptsize,text=Navy,fill=white,inner sep=1pt}]
+  \foreach \i/\n/\c in {0/{Student team}/Saffron,1/{GitHub repo}/Navy,2/{CI \& auto-grader}/IGreen,3/{Product jury}/SaffronDk,4/{Examination cell}/Navy,5/{Analytics}/IGreen}{
+    \node[fill=\c,text=white,font=\scriptsize\bfseries,rounded corners=2pt,minimum width=2.4cm,minimum height=0.6cm] at (\i,0) {\n};
+    \draw[Navy!40,dashed] (\i,0.6) -- (\i,12.6);}
+  \draw[msg] (4,1.3) -- node[lbl,above]{problem release, T$_0$} (0,1.3);
+  \draw[msg] (0,2.4) -- node[lbl,above]{commits + AI-use log} (1,2.4);
+  \draw[msg] (1,3.5) -- node[lbl,above]{webhook: push event} (2,3.5);
+  \draw[msg,dashed] (2,4.6) -- node[lbl,above]{tests, coverage, SBOM (D4)} (1,4.6);
+  \draw[msg] (4,5.7) -- node[lbl,above]{code freeze, T$_0$+24 h} (1,5.7);
+  \draw[msg] (0,6.8) -- node[lbl,above]{launch pitch \& live demo (D3, D6)} (3,6.8);
+  \draw[msg] (1,7.9) -- node[lbl,above]{commit history} (3,7.9);
+  \draw[msg] (3,9.0) -- node[lbl,above]{individual oral defence (D7)} (0,9.0);
+  \draw[msg] (3,10.1) -- node[lbl,above]{reconciled scores, $f_i$} (4,10.1);
+  \draw[msg] (4,11.2) -- node[lbl,above]{marks register} (5,11.2);
+  \draw[msg,dashed] (5,12.2) -- node[lbl,above]{CO attainment, SAI} (4,12.2);
+\end{tikzpicture}
+\figcap{UML sequence diagram of the 24-hour hackathon end-examination (solid: request; dashed: response).}
+\end{minipage}\end{center}
+
 \section{Policy IV: Enterprise Curriculum}
 \begin{clausebox}{Navy}{Policy IV clauses}
 \textbf{IV.1} The Enterprise Curriculum has two components: \textbf{IV-A}, sixteen Enterprise AI courses in three tracks, and \textbf{IV-B}, five Enterprise Programming Language courses that form their engineering foundation. \textbf{IV.2} Every course has five units with hands-on outcomes, 45 lecture and 30 laboratory hours (L--T--P--C 3--0--2--4) and eight laboratory programs. \textbf{IV.3} Each course maps five COs to Bloom levels. \textbf{IV.4} Each course ends in an enterprise capstone product with recommended industry certifications. \textbf{IV.5} All code follows common engineering standards: Git and code review, automated tests in CI, containerised delivery, security scanning and reviewed use of AI coding assistants. \textbf{IV.6} Where Policy III is adopted, its 100-mark scheme replaces each course's default assessment, and the enterprise capstone becomes the Component D product.
@@ -640,7 +710,7 @@ Leaderboard band marks: $B_{i2} = 5$ if rank $\le$ top 10\%, 4 if $\le$ 25\%, 3 
   \node[bg,minimum width=16cm] at (7.6,1.75) {Industry Practice Track};
   \node[crs=IGreen,minimum width=10cm,minimum height=0.7cm,font=\small] at (7.6,1.0) {116 Forward Deployed Engineering: embed with a client, build, deploy, measure value};
 \end{tikzpicture}
-\figcap{Sixteen courses in three tracks.}
+\figcap{Policy IV-A: sixteen Enterprise AI courses in three tracks.}
 \end{minipage}\end{center}
 
 \begin{center}
@@ -827,6 +897,24 @@ Verifiable evidence & & $\bullet$ & & & & $\bullet$ & & \\ \hline
 \end{center}
 
 % =====================================================================
+\subsection{CO--PO correlation matrix}
+Each course outcome is mapped to programme outcomes with a correlation strength of 1 (low), 2 (medium) or 3 (high), as used in NBA's outcome-based framework. PO attainment is the correlation-weighted mean of CO attainment levels: $\text{PO}_k = \sum_j m_{jk}\,\text{Level}_j \big/ \sum_j m_{jk}$, where $m_{jk}$ is the mapping strength.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.05cm,y=0.72cm]
+  \def\M{{{3,2,2,1,3,0,0,0,1,0,0,2},{2,3,3,2,3,0,0,0,1,1,0,2},{2,2,3,2,2,0,1,2,2,3,1,2},{1,1,1,1,1,0,0,1,2,3,1,1},{1,2,2,1,2,2,2,2,3,2,2,2},{3,3,3,2,3,2,2,3,2,2,2,3}}}
+  \foreach \r in {0,...,5}{\foreach \c in {0,...,11}{
+    \pgfmathsetmacro{\v}{\M[\r][\c]}\pgfmathtruncatemacro{\vi}{\v}
+    \ifcase\vi \def\fc{white}\or\def\fc{SaffronT}\or\def\fc{Saffron}\or\def\fc{IGreen}\fi
+    \fill[\fc,draw=Navy!30] (\c,-\r) rectangle (\c+1,-\r-1);
+    \ifnum\vi=3 \def\tc{white}\else\def\tc{Navy}\fi \ifnum\vi>0 \node[font=\footnotesize\bfseries,text=\tc] at (\c+0.5,-\r-0.5) {\vi};\fi}}
+  \foreach \c in {1,...,12}{\node[font=\scriptsize\bfseries,text=Navy] at (\c-0.5,0.35) {PO\c};}
+  \foreach \r/\t in {0/CO1,1/CO2,2/CO3,3/CO4,4/CO5,5/CO6}{\node[font=\scriptsize\bfseries,text=Navy,anchor=east] at (-0.1,-\r-0.5) {\t};}
+  \foreach \x/\c/\t in {0/SaffronT/{1 low},2.6/Saffron/{2 medium},5.4/IGreen/{3 high}}{\fill[\c,draw=Navy!30] (\x,-6.7) rectangle (\x+0.5,-6.35); \node[anchor=west,font=\scriptsize,text=Navy] at (\x+0.6,-6.52) {\t};}
+\end{tikzpicture}
+\figcap{Illustrative CO--PO correlation matrix for one course (PO1--PO12 as in NBA engineering programmes). Each institution sets its own approved mapping.}
+\end{minipage}\end{center}
+
 \policypart{Operations}
 % =====================================================================
 \section{Digital Evidence Platform}
@@ -850,6 +938,28 @@ Verifiable evidence & & $\bullet$ & & & & $\bullet$ & & \\ \hline
 \figcap{Evidence data flow from student work to portfolio and accreditation reports.}
 \end{minipage}\end{center}
 
+\subsection{Reference data architecture}
+The platform follows a \emph{medallion architecture}. Events are captured \emph{idempotently} from source systems through webhooks and APIs into an append-only \emph{bronze} layer; validated and de-duplicated records form the \emph{silver} layer; and conformed, aggregated facts (attainment, SAI, KPIs) form the \emph{gold} layer that feeds dashboards and accreditation reports. Governance controls apply across every layer.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[col/.style={font=\scriptsize\bfseries,text=white,rounded corners=2pt,minimum width=2.85cm,minimum height=0.55cm},
+  it/.style={draw=#1,line width=0.9pt,fill=white,rounded corners=2pt,font=\scriptsize,text=Navy,align=center,minimum width=2.85cm,minimum height=0.6cm}]
+  \foreach \x/\t/\c in {0/{SOURCES}/Navy,3.2/{INGESTION}/SaffronDk,6.4/{STORAGE}/IGreen,9.6/{SEMANTIC LAYER}/Navy,12.8/{CONSUMPTION}/Saffron}{\node[col,fill=\c] at (\x,4.2) {\t};}
+  \foreach \y/\t in {3.35/{GitHub API \& webhooks},2.6/{CI / auto-grader},1.85/{LMS \& rubric forms},1.1/{Kaggle / Zindi API},0.35/{Employer e-forms}}{\node[it=Navy] at (0,\y) {\t};}
+  \foreach \y/\t in {3.0/{event bus\\(idempotent keys)},1.6/{schema validation\\\& PII tagging},0.35/{scheduled batch\\connectors}}{\node[it=SaffronDk,minimum height=0.95cm] at (3.2,\y) {\t};}
+  \node[it=IGreen,fill=SaffronT] at (6.4,3.2) {bronze: raw events};
+  \node[it=IGreen,fill=white] at (6.4,1.95) {silver: cleaned, de-duplicated};
+  \node[it=IGreen,fill=GreenT] at (6.4,0.7) {gold: conformed facts};
+  \draw[ag] (6.4,2.9)--(6.4,2.25); \draw[ag] (6.4,1.65)--(6.4,1.0);
+  \foreach \y/\t in {3.2/{CO--PO matrix},2.25/{SAI \& rubric weights},1.3/{KPI definitions},0.35/{Skill Passport ledger}}{\node[it=Navy] at (9.6,\y) {\t};}
+  \foreach \y/\t in {3.2/{department dashboard},2.25/{NBA / NAAC reports},1.3/{student e-Portfolio},0.35/{ABC credit transfer}}{\node[it=Saffron] at (12.8,\y) {\t};}
+  \foreach \x in {1.6,4.8,8.0,11.2}{\draw[a] (\x-0.12,1.8) -- (\x+0.12,1.8);}
+  \fill[Navy] (-1.45,-0.55) rectangle (14.25,-0.05);
+  \node[font=\scriptsize\bfseries,text=white] at (6.4,-0.3) {GOVERNANCE: RBAC \,$\cdot$\, audit trail \,$\cdot$\, DPDP consent registry \,$\cdot$\, encryption at rest \& in transit \,$\cdot$\, retention policy};
+\end{tikzpicture}
+\figcap{Reference data architecture (medallion pattern) for the Digital Evidence Platform.}
+\end{minipage}\end{center}
+
 \subsection{Data model}
 \begin{center}
 {\small
@@ -864,6 +974,60 @@ AI-use log & tool, prompt or purpose, location of use & with the assessment reco
 Skill Passport & badge, evidence link, verifier, credit value & lifelong, student-controlled\\ \hline
 \end{tabularx}}
 \end{center}
+
+\subsection{Entity--relationship model}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[ent/.style={draw=Navy,line width=1pt,fill=white,rounded corners=2pt,font=\scriptsize,text=Navy,align=left,inner sep=3pt,text width=2.75cm},
+  hd/.style={fill=Navy,text=white,font=\scriptsize\bfseries,minimum width=2.95cm,minimum height=0.45cm,rounded corners=2pt},
+  rel/.style={line width=1pt,color=SaffronDk},card/.style={font=\scriptsize\bfseries,text=IGreen,fill=white,inner sep=1pt}]
+  \foreach \n/\x/\y/\t/\a in {stu/0/3.6/STUDENT/{\underline{roll\_no} PK\\programme, semester\\consent\_flags},
+    rep/4.2/3.6/REPOSITORY/{\underline{repo\_id} PK\\roll\_no FK\\problem\_id FK},
+    prb/8.4/3.6/PROBLEM/{\underline{problem\_id} PK\\lens, source\\status},
+    bdg/12.6/3.6/SKILL\_BADGE/{\underline{badge\_id} PK\\roll\_no FK\\evidence\_url},
+    ai/0/0.2/AI\_USE\_LOG/{\underline{log\_id} PK\\repo\_id FK\\tool, purpose},
+    asr/4.2/0.2/ASSESSMENT/{\underline{record\_id} PK\\repo\_id FK, element\_id FK\\rater\_id, score, ts},
+    ele/8.4/0.2/ELEMENT/{\underline{element\_id} PK\\component, max\_marks\\rubric\_id},
+    co/12.6/0.2/COURSE\_OUTCOME/{\underline{co\_id} PK\\bloom\_level\\target $\theta$}}{
+    \node[ent] (\n b) at (\x,\y) {\a};
+    \node[hd,anchor=south] (\n h) at (\n b.north) {\t};
+    \node[fit=(\n b)(\n h),inner sep=0pt] (\n) {};}
+  \begin{scope}[on background layer]
+  \draw[rel] (stu) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N} (rep);
+  \draw[rel] (prb) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N} (rep);
+  \draw[rel] (rep) -- node[card,pos=0.3]{1} node[card,pos=0.7]{N} (asr);
+  \draw[rel] (ele) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N} (asr);
+  \draw[rel] (ele) -- node[card,pos=0.25]{M} node[card,pos=0.75]{N} (co);
+  \draw[rel] (rep) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N} (ai);
+  \draw[rel] (stu.north) -- ++(0,0.45) -| node[card,pos=0.04]{1} node[card,pos=0.96]{N} (bdg.north);
+  \end{scope}
+\end{tikzpicture}
+\figcap{Entity--relationship model of the evidence store (PK: primary key; FK: foreign key; 1:N and M:N cardinalities). Referential integrity guarantees that every mark traces to a repository, an element and a rater.}
+\end{minipage}\end{center}
+
+\subsection{Problem lifecycle state machine}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[st/.style={circle,draw=#1,line width=1.2pt,fill=white,minimum size=1.4cm,font=\scriptsize\bfseries,text=Navy,align=center},tr/.style={-{Stealth[length=2.3mm]},line width=0.9pt,color=Navy},tl/.style={font=\tiny,text=SaffronDk,fill=white,inner sep=1pt}]
+  \node[st=Navy] (p) at (0,0) {Proposed};
+  \node[st=Navy] (v) at (2.85,0) {Vetted};
+  \node[st=Saffron] (o) at (5.7,0) {Open};
+  \node[st=Saffron] (a) at (8.55,0) {Assigned};
+  \node[st=IGreen] (w) at (11.4,0) {In\\progress};
+  \node[st=IGreen] (c) at (14.25,0) {Com-\\pleted};
+  \node[st=SaffronDk] (e) at (11.4,-2.9) {Extended};
+  \node[st=Navy!60] (r) at (5.7,-2.9) {Retired};
+  \fill[Navy] (-1.25,0) circle (4pt); \draw[tr] (-1.15,0) -- (p);
+  \draw[tr] (p) -- node[tl,above=2pt]{lens review} (v);
+  \draw[tr] (v) -- node[tl,above=2pt]{ethics OK} (o);
+  \draw[tr] (o) -- node[tl,above=2pt]{$\pi_t$ injective} (a);
+  \draw[tr] (a) -- node[tl,above=2pt]{repo created} (w);
+  \draw[tr] (w) -- node[tl,above=2pt]{graded} (c);
+  \draw[tr] (c.south) |- node[tl,pos=0.75,below=2pt]{HoD opens extension} (e.east);
+  \draw[tr] (e.north) -- node[tl,left=2pt]{re-assign} (w.south);
+  \draw[tr] (v.south) |- node[tl,pos=0.75,below=2pt]{rejected} (r.west);
+  \draw[tr] (e.west) -- node[tl,below=2pt]{saturated: archive} (r.east);
+\end{tikzpicture}
+\figcap{Finite-state machine for a problem statement in the Central Exploration Register.}
+\end{minipage}\end{center}
 
 \subsection{Privacy and data protection}
 All processing follows the Digital Personal Data Protection Act 2023 and institutional policy: purpose limitation to education and accreditation; informed consent before publishing student work or user data; consent and anonymisation for any data collected from community users; role-based access to marks; and secure deletion at the end of retention.
@@ -984,6 +1148,30 @@ Evidence & Course repositories & Department GitHub organisation & Full platform,
 \end{longtable}}
 \end{center}
 
+\subsection{Cross-functional swimlane}
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.92cm,y=1cm,act/.style={draw=#1,line width=0.9pt,fill=white,rounded corners=2pt,font=\tiny,text=Navy,align=center,minimum width=1.9cm,minimum height=0.62cm}]
+  \foreach \y/\l/\c in {0/{HoD}/Navy,-1/{Mentor}/SaffronDk,-2/{Student}/Saffron,-3/{Industry}/IGreen,-4/{Exam cell}/Navy}{
+    \fill[\c!8] (0,\y+0.45) rectangle (16,\y-0.45); \draw[Navy!25] (0,\y-0.45) -- (16,\y-0.45);
+    \node[fill=\c,text=white,font=\scriptsize\bfseries,minimum width=1.45cm,minimum height=0.8cm] at (-0.8,\y) {\l};}
+  \foreach \x/\w in {1.2/W1--2,3.5/W3--5,5.8/W6--8,8.1/W9--11,10.4/W12--13,12.7/W14--15,14.9/W16}{\node[font=\scriptsize\bfseries,text=Navy] at (\x,0.75) {\w};}
+  \node[act=Navy] (h1) at (1.2,0) {assign problems};
+  \node[act=SaffronDk] (m1) at (3.5,-1) {stand-ups, reviews};
+  \node[act=Saffron] (s1) at (1.2,-2) {repo set-up};
+  \node[act=Saffron] (s2) at (3.5,-2) {build, Demo Day};
+  \node[act=Saffron] (s3) at (5.8,-2) {proposal (D1)};
+  \node[act=IGreen] (i1) at (8.1,-3) {live problem; rate (C1)};
+  \node[act=Saffron] (s4) at (8.1,-2) {milestone; deploy};
+  \node[act=SaffronDk] (m2) at (10.4,-1) {vivas (A3, A4)};
+  \node[act=Navy] (e1) at (12.7,-4) {24-h hackathon};
+  \node[act=IGreen] (i2) at (12.7,-3) {jury (D3, D6)};
+  \node[act=Navy] (e2) at (14.9,-4) {moderation, grades};
+  \node[act=Navy] (h2) at (14.9,0) {attainment review};
+  \draw[a] (h1)--(s1); \draw[a] (s1)--(s2); \draw[a] (m1)--(s2); \draw[a] (s2)--(s3); \draw[a] (s3)--(s4); \draw[a] (s4)--(i1); \draw[a] (s4)--(m2); \draw[a] (m2)--(e1); \draw[a] (i1)--(i2); \draw[a] (e1)--(i2); \draw[a] (i2)--(e2); \draw[a] (e2)--(h2);
+\end{tikzpicture}
+\figcap{Cross-functional swimlane (BPMN-style) showing who acts when during a semester.}
+\end{minipage}\end{center}
+
 \section{Implementation Roadmap}
 \begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.0cm,y=0.78cm]
@@ -1054,6 +1242,23 @@ Graduate outcomes & placement, higher study, start-ups, publications & tracked a
 \figcap{Illustrative dashboard layout. Values are placeholders, not results.}
 \end{minipage}\end{center}
 
+
+\subsection{Continuous improvement: the PDCA loop}
+Quality assurance follows the Deming \emph{Plan--Do--Check--Act} cycle, which also closes the loop required by outcome-based accreditation: attainment gaps found in \emph{Check} become documented actions in \emph{Act} and new targets in the next \emph{Plan}.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \def\R{2.4}\def\r{1.05}
+  \foreach \s/\e/\c/\t/\d in {90/0/Saffron/PLAN/{skill horizon, targets $\theta$, CO--PO map}, 0/-90/Navy/DO/{three-layer teaching, studio, hackathon}, -90/-180/IGreen/CHECK/{attainment, SAI, KPIs, moderation}, -180/-270/SaffronDk/ACT/{revise units, rubrics, problem register}}{
+    \fill[\c,draw=white,line width=2pt] (\s:\R) arc (\s:\e:\R) -- (\e:\r) arc (\e:\s:\r) -- cycle;
+    \pgfmathsetmacro{\m}{(\s+\e)/2}
+    \node[text=white,font=\small\bfseries] at (\m:1.75) {\t};
+    \node[text=Navy,font=\scriptsize,align=center,text width=3.2cm] at (\m:3.75) {\d};}
+  \node[font=\scriptsize\bfseries,text=Navy,align=center] at (0,0) {closing\\the loop};
+  \draw[as,line width=1.5pt] (100:2.65) arc (100:440:2.65);
+\end{tikzpicture}
+\figcap{Plan--Do--Check--Act cycle applied each semester.}
+\end{minipage}\end{center}
 
 \section{How SFHEP-2026 Helps from 2026 to 2035}
 \label{sec:horizon2035}

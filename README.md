@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="policy/SFHEP_2026_Policy_Framework.pdf"><img src="https://img.shields.io/badge/Policy_Document-44--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Policy PDF"></a>
+  <a href="policy/SFHEP_2026_Policy_Framework.pdf"><img src="https://img.shields.io/badge/Policy_Document-49--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Policy PDF"></a>
   <a href="policy/SFHEP_2026_Policy_Framework.tex"><img src="https://img.shields.io/badge/Source-LaTeX-000080?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX source"></a>
   <a href="https://drssnaiml1-cell.github.io/algoprofessor-SFHEP_2026_Policy_Framework/"><img src="https://img.shields.io/badge/Live_Site-Interactive-138808?style=for-the-badge&logo=githubpages&logoColor=white" alt="Interactive site"></a>
   <a href="mailto:ceo@algoprofessor.com"><img src="https://img.shields.io/badge/Adopt_it-ceo%40algoprofessor.com-FF9933?style=for-the-badge&logo=maildotru&logoColor=white" alt="Contact"></a>
@@ -41,7 +41,7 @@
 
 > **Policy statement.** Every graduate shall leave with verified, industry-recognised skills, a public portfolio of deployed work solving real problems, and the judgement to build AI responsibly; and every mark awarded shall be evidence of what the student can build, explain and defend.
 
-📘 **[Read the policy document (44 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 30 TikZ/pgfplots diagrams · Indian flag colour theme
+📘 **[Read the policy document (49 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 38 technical TikZ/pgfplots diagrams · Indian flag colour theme
 
 ---
 
@@ -84,6 +84,8 @@
 | Time | weekly timetable | 20 h theory/lab + 15 h studio per week | daily build time, Demo Days |
 | Problem | five-lens problem bank | unique allocation via the Central Exploration Register | one problem per student per semester |
 | Assessment | artefacts and performances | 16 elements, multiple raters, moderation | 100-mark result, CO evidence |
+
+**Technical models in the document:** closed-loop control model (set-point, controller, actuators, plant, sensor, error e(t) = r(t) − ŷ(t)) · UML sequence diagram of the hackathon exam · inter-rater reliability protocol (weighted Cohen's κ gate, reconciliation, moderation) · CO–PO correlation matrix · medallion data architecture (bronze → silver → gold, RBAC, audit trail, DPDP consent) · entity–relationship model · finite-state machine for the problem register · BPMN-style swimlane · PDCA continuous-improvement loop.
 
 ---
 
@@ -209,7 +211,7 @@ Targets are indicative planning values, set by each institution after its pilot.
 algoprofessor-SFHEP_2026_Policy_Framework/
 ├── policy/
 │   ├── SFHEP_2026_Policy_Framework.tex   # LaTeX source (Times New Roman, TikZ/pgfplots)
-│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 44-page policy document
+│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 49-page policy document
 ├── index.html                            # interactive site (GitHub Pages)
 ├── assets/                               # logo, icon and animated SVGs
 ├── tools/make_svgs.py                    # regenerates every animated SVG
