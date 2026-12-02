@@ -48,13 +48,18 @@
 \tricolourbg
 
 % ---------------- Headings ------------------------------------------------
-\titleformat{\part}[display]{\Needspace{22\baselineskip}\centering}{%
-  \begin{tikzpicture}\fill[Saffron](0,0.36)rectangle(5,0.6);\fill[white,draw=Navy!20](0,0.12)rectangle(5,0.36);\fill[IGreen](0,-0.12)rectangle(5,0.12);\end{tikzpicture}\\[4pt]
-  \large\color{SaffronDk}\bfseries PART \thepart}{2pt}{\color{Navy}\huge\bfseries}[\vspace{2pt}{\color{IGreen}\titlerule[1.2pt]}]
-\titleformat{\section}{\Needspace{16\baselineskip}\color{Navy}\Large\bfseries}{\colorbox{Saffron}{\color{white}\thesection}}{0.6em}{}[{\color{IGreen}\titlerule[1pt]}]
-\titleformat{\subsection}{\Needspace{6\baselineskip}\color{Navy}\large\bfseries}{\color{SaffronDk}\thesubsection}{0.6em}{}
+% Part pages: own page, vertically centred, tricolour emblem (no chakra)
+\titleformat{\part}[display]{\centering}{%
+  \begin{tikzpicture}\fill[Saffron,rounded corners=2pt](0,0.9)rectangle(8,1.5);\fill[white,draw=Navy!25](0,0.3)rectangle(8,0.9);\fill[IGreen,rounded corners=2pt](0,-0.3)rectangle(8,0.3);
+  \node[font=\Large\bfseries,text=Navy] at (4,0.6) {PART \thepart};\end{tikzpicture}}{14pt}{\color{Navy}\fontsize{30}{36}\selectfont\bfseries}[\vspace{10pt}{\color{IGreen}\rule{0.5\linewidth}{1.2pt}}]
+\titlespacing*{\part}{0pt}{0.28\textheight}{0pt}
+\newcommand{\policypart}[1]{\clearpage\part{#1}\clearpage}
+% every numbered section starts at the top of a new page
+\AddToHook{cmd/section/before}{\clearpage}
+\titleformat{\section}{\color{Navy}\Large\bfseries}{\colorbox{Saffron}{\color{white}\thesection}}{0.6em}{}[{\color{IGreen}\titlerule[1pt]}]
+\titleformat{\subsection}{\Needspace{12\baselineskip}\color{Navy}\large\bfseries}{\color{SaffronDk}\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\color{IGreen}\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
 \titlespacing*{\subsection}{0pt}{11pt}{5pt}
 \renewcommand{\thepart}{\Alph{part}}
 \setcounter{tocdepth}{1}
@@ -81,6 +86,7 @@
 % ---------------- Body -----------------------------------------------------
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
 \renewcommand{\arraystretch}{1.25}
 \setlist{itemsep=2pt,topsep=3pt,leftmargin=1.5em}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -112,7 +118,7 @@
   ag/.style={-{Stealth[length=2.6mm]},line width=1pt,color=IGreen},
 }
 \newcounter{fig}
-\newcommand{\figcap}[1]{\refstepcounter{fig}\par\smallskip{\centering\small\itshape\color{Muted}Figure~\thefig. #1\par}\medskip}
+\newcommand{\figcap}[1]{\refstepcounter{fig}\par\nopagebreak[4]\smallskip\nopagebreak[4]{\centering\small\itshape\color{Muted}Figure~\thefig. #1\par}\medskip}
 
 \begin{document}
 
@@ -194,7 +200,7 @@ Contact & ceo@algoprofessor.com\\ \hline
 % =====================================================================
 Higher education in technology faces a structural mismatch: the skills employers need are changing faster than syllabi, while assessment still rewards recall. SFHEP-2026 answers with a single, engineered policy system rather than isolated reforms. It integrates four subsidiary policies, one teaching mechanism and one curriculum method into a framework with defined inputs, processes, outputs, metrics and governance.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
   \foreach \i/\n/\l/\c in {0/{100}/{marks from demonstrated skill}/Saffron, 1/{8}/{real projects per graduate}/IGreen, 2/{3}/{teaching layers per topic}/Navy, 3/{16}/{enterprise AI courses}/Saffron, 4/{15 h}/{studio time per week}/IGreen, 5/{0}/{new syllabi required}/Navy}{
     \fill[white,draw=\c,line width=1.4pt,rounded corners=4pt] (\i*2.75,0) rectangle (\i*2.75+2.5,2.2);
@@ -204,7 +210,7 @@ Higher education in technology faces a structural mismatch: the skills employers
   }
 \end{tikzpicture}
 \figcap{SFHEP-2026 in six numbers.}
-\end{center}
+\end{minipage}\end{center}
 
 \begin{enumerate}
 \item \textbf{Time} (Policy I, LBIAM): theory and laboratory from 9:00 AM to 1:00 PM; a daily 2--5 PM Project Studio in which each morning concept is built into a real product.
@@ -220,7 +226,7 @@ Every graduate shall leave with verified, industry-recognised skills, a public p
 \end{keybox}
 
 % =====================================================================
-\part{Context and Diagnosis}
+\policypart{Context and Diagnosis}
 % =====================================================================
 \section{Industry Needs Today}
 \label{sec:industry}
@@ -235,7 +241,7 @@ The World Economic Forum's \emph{Future of Jobs Report 2025}, drawing on more th
 \item \textbf{Degrees and jobs are mismatched.} A 2026 NITI Aayog report, as reported in the press, finds about 8.25\% of graduates in jobs matching their degree and graduate unemployment of about 13\%, and recommends demand-driven, industry-backed programmes.
 \end{itemize}
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[name=p1, ybar, width=5.6cm, height=5.4cm, bar width=20pt, ymin=0, ymax=15,
   ylabel={Lakh}, ylabel style={font=\small,text=Navy}, symbolic x coords={2022,2027}, xtick=data, enlarge x limits=0.55,
@@ -261,12 +267,12 @@ The World Economic Forum's \emph{Future of Jobs Report 2025}, drawing on more th
 \end{axis}
 \end{tikzpicture}
 \figcap{Three views of the gap. 2022 demand at the midpoint of 6--6.5 lakh. Sources: Deloitte--Nasscom (2024); India Skills Report 2026; WEF (2025).}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Industry competency profile}
 Reading these sources together, the competencies employers now require can be grouped into eight dimensions. The framework targets all eight explicitly.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=0.95]
   \def\n{8}
   \foreach \k in {1,...,4}{\draw[Navy!20] (0:\k*0.7) \foreach \i in {1,...,\n}{-- (\i*360/\n:\k*0.7)} -- cycle;}
@@ -279,11 +285,11 @@ Reading these sources together, the competencies employers now require can be gr
   \fill[IGreen] (-3.0,-4.95) rectangle (-2.7,-4.65); \node[anchor=west,font=\footnotesize,text=Navy] at (-2.6,-4.8) {SFHEP-2026 target profile};
 \end{tikzpicture}
 \figcap{The eight-dimension graduate competency model. Profiles are illustrative design targets, not measurements.}
-\end{center}
+\end{minipage}\end{center}
 
 \section{Problem Diagnosis}
 \subsection{Root-cause analysis}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
   \draw[Navy,line width=2pt,-{Stealth[length=4mm]}] (0,0) -- (12.2,0);
   \node[bs,minimum width=3.2cm,minimum height=1.3cm,anchor=west] at (12.3,0) {Graduates not\\job-ready};
@@ -298,7 +304,7 @@ Reading these sources together, the competencies employers now require can be gr
   \node[font=\scriptsize,text=Navy,align=right,anchor=east] at (9.05,-1.45) {marks sheet only;\\no portfolio};
 \end{tikzpicture}
 \figcap{Six root causes. Each is addressed by one element of the framework (Table~\ref{tab:causes}).}
-\end{center}
+\end{minipage}\end{center}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|L{2.6cm}|X|L{4.6cm}|}
@@ -315,7 +321,7 @@ Evidence & Employers cannot verify skills & Digital Evidence Platform: repositor
 \end{center}
 
 % =====================================================================
-\part{Policy Architecture}
+\policypart{Policy Architecture}
 % =====================================================================
 \section{Vision, Mission and Principles}
 \begin{greenbox}[Vision.]
@@ -340,7 +346,7 @@ To re-engineer time, problems, assessment, curriculum and pedagogy as one system
 
 \section{The Policy Stack}
 \label{sec:stack}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
   \fill[Saffron] (-0.3,6.3) -- (8,8.3) -- (16.3,6.3) -- cycle;
   \node[text=white,font=\large\bfseries] at (8,7.0) {Industry-Ready, Responsible AI Graduate};
@@ -358,7 +364,7 @@ To re-engineer time, problems, assessment, curriculum and pedagogy as one system
   \node[font=\small,text=white] at (8,-0.22) {NEP 2020 \,$\cdot$\, UGC credits \& Academic Bank of Credits \,$\cdot$\, NBA/NAAC OBE \,$\cdot$\, DPDP Act 2023};
 \end{tikzpicture}
 \figcap{The SFHEP-2026 policy stack.}
-\end{center}
+\end{minipage}\end{center}
 
 \begin{center}
 {\small\begin{tabularx}{\linewidth}{|C{1.0cm}|L{3.9cm}|L{3.3cm}|X|}
@@ -377,7 +383,7 @@ M3 & Digital Evidence Platform & Section~\ref{sec:dep} & Captures, verifies and 
 \section{System Architecture}
 SFHEP-2026 is specified as an engineered system. Five engines transform inputs into verified graduate outcomes, and a data platform carries evidence between them.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.4cm]
   \node[bn,minimum width=14.9cm,minimum height=0.8cm] (gov) {GOVERNANCE LAYER: Academic Council \,$\cdot$\, Policy Cell \,$\cdot$\, HoD \,$\cdot$\, Examination Cell \,$\cdot$\, Industry Board};
   \node[bst,below=0.45cm of gov.south west,anchor=north west,minimum width=2.76cm,minimum height=1.9cm] (e1) {\textbf{Curriculum}\\\textbf{Engine}\\\footnotesize Policy IV, M2};
@@ -393,7 +399,7 @@ SFHEP-2026 is specified as an engineered system. Five engines transform inputs i
   \node[left=0.35cm of e1,font=\scriptsize\bfseries,text=Navy,align=center,rotate=90,anchor=south] {INPUTS};
 \end{tikzpicture}
 \figcap{System architecture: a governance layer, five engines, a shared evidence platform and an analytics layer; the saffron arrow is the annual review loop.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Engine specifications}
 \begin{center}
@@ -413,7 +419,7 @@ Analytics & Marks and evidence & Attainment, indices and KPIs & Dashboards; accr
 \end{center}
 
 \section{Theory of Change}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.32cm]
   \node[bnt,minimum width=2.75cm,minimum height=3.6cm,text width=2.5cm] (in) {\textbf{Inputs}\\[3pt]\footnotesize faculty and mentors\\labs and GPU credits\\industry partners\\problem bank\\GitHub organisation};
   \node[bst,right=of in,minimum width=2.75cm,minimum height=3.6cm,text width=2.5cm] (ac) {\textbf{Activities}\\[3pt]\footnotesize three-layer teaching\\daily studio\\Demo Days\\competitions\\hackathon exams};
@@ -425,12 +431,12 @@ Analytics & Marks and evidence & Attainment, indices and KPIs & Dashboards; accr
   \draw[decorate,decoration={brace,amplitude=6pt,mirror},IGreen,line width=1pt] ([yshift=-4pt]oc.south west) -- ([yshift=-4pt]im.south east) node[midway,below=8pt,font=\small,text=Navy] {influenced and measured};
 \end{tikzpicture}
 \figcap{Theory of change from inputs to impact.}
-\end{center}
+\end{minipage}\end{center}
 
 \textbf{Key assumptions.} (i) Departments can release afternoon hours for studio work within approved credits; (ii) a sufficient pool of real problems exists across the five lenses; (iii) industry partners will rate students and sit on juries; (iv) faculty receive training and workload recognition. Each assumption is monitored as a risk in Section~\ref{sec:risk}.
 
 % =====================================================================
-\part{Pedagogy and Policies}
+\policypart{Pedagogy and Policies}
 % =====================================================================
 \section{The Three-Layer Teaching Mechanism}
 \label{sec:3l}
@@ -441,7 +447,7 @@ For every topic $\tau$ in a course unit, instruction is delivered as an ordered 
 \]
 where $F$ (\emph{Foundation}) builds understanding of principles and reasons, $A$ (\emph{Application}) applies them to guided exercises on realistic data, and $P$ (\emph{Real-Time Product}) integrates them as a feature of a live product used by a real person. Layers are delivered in order on the same day, so the transfer delay between learning and use is less than one working day.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
   \fill[SaffronT,draw=Saffron,line width=1pt] (0,0) -- (12,0) -- (10,1.9) -- (2,1.9) -- cycle;
   \fill[white,draw=Navy,line width=1pt] (2,1.9) -- (10,1.9) -- (8.2,3.7) -- (3.8,3.7) -- cycle;
@@ -453,7 +459,7 @@ where $F$ (\emph{Foundation}) builds understanding of principles and reasons, $A
   \node[font=\small,text=Navy,align=left,anchor=west] at (8.4,4.9) {2--5 PM studio:\\a deployed feature\\used by a real person};
 \end{tikzpicture}
 \figcap{The three layers. Each builds on the one below.}
-\end{center}
+\end{minipage}\end{center}
 
 \begin{center}
 {\small
@@ -468,7 +474,7 @@ where $F$ (\emph{Foundation}) builds understanding of principles and reasons, $A
 
 \subsection{Layer emphasis across the programme}
 The share of time in each layer shifts as students mature: Foundation dominates early semesters, Product dominates the capstone years.
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[width=14cm, height=6cm, ymin=0, ymax=100, xmin=1, xmax=8, xtick={1,...,8},
   xticklabels={I,II,III,IV,V,VI,VII,VIII}, xlabel={Semester}, ylabel={Share of contact time (\%)},
@@ -482,7 +488,7 @@ The share of time in each layer shifts as students mature: Foundation dominates 
 \end{axis}
 \end{tikzpicture}
 \figcap{Recommended layer emphasis by semester (planning guide; institutions calibrate to their credit structure).}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Worked example}
 \textbf{Topic:} retrieval-augmented generation (LLM course). \textbf{F:} why models hallucinate; embeddings; grounding; faithfulness metrics. \textbf{A:} a RAG pipeline in the lab with measured retrieval recall and answer faithfulness. \textbf{P:} a grounded question-answering feature in the student's own product (for example, an assistant answering farmers from state agriculture advisories in the local language), tested with two real users.
@@ -492,7 +498,7 @@ The share of time in each layer shifts as students mature: Foundation dominates 
 \textbf{I.1} Theory and laboratory are scheduled from 9:00 AM to 1:00 PM, including a lunch hour per institutional timetable. \textbf{I.2} A Project Studio runs 2:00--5:00 PM on teaching days; Saturday afternoons remain free. \textbf{I.3} Each morning concept is applied in the student's product that afternoon. \textbf{I.4} The studio carries a proposed 4 credits per semester, subject to the Board of Studies. \textbf{I.5} No studio product is graded before passing the Ethics-by-Design gate.
 \end{clausebox}
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.3cm]
   \foreach \h/\l in {9/9 AM,10/10,11/11,12/12 PM,13/1,14/2,15/3,16/4,17/5 PM}{\draw[Muted] (\h-9,-0.15) -- (\h-9,0.1); \node[font=\footnotesize,text=Muted,below] at (\h-9,-0.15) {\l};}
   \draw[Navy,line width=1pt] (0,0) -- (8,0);
@@ -502,11 +508,11 @@ The share of time in each layer shifts as students mature: Foundation dominates 
   \fill[IGreen] (5,0.25) rectangle (8,1.4); \node[font=\small\bfseries,text=white,align=center] at (6.5,0.82) {Real-Time Product\\Project Studio};
 \end{tikzpicture}
 \figcap{The LBIAM day (illustrative; lunch placement follows the institutional timetable).}
-\end{center}
+\end{minipage}\end{center}
 
 \textbf{Six signature components:} (1) same-day Learn $\rightarrow$ Build loop; (2) Real-Problem Bank; (3) 2026 Skill Passport of ten industry skills verified each semester as micro-badges, credited to the Academic Bank of Credits; (4) AI co-mentor plus human mentor with a declared-use log and daily stand-ups; (5) Friday Demo Day with a five-minute public demonstration; (6) Ethics-by-Design gate covering bias, privacy and consent.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
   \def\R{2.3}
   \foreach \a/\t/\c in {90/{Learn\\(morning)}/Navy, 18/{Build\\(studio)}/Saffron, -54/{Demo\\(Friday)}/IGreen, -126/{Feedback\\(users)}/SaffronDk, 162/{Improve\\(next day)}/IGreen!70!black}{
@@ -515,7 +521,7 @@ The share of time in each layer shifts as students mature: Foundation dominates 
   \node[font=\small\bfseries,text=Navy,align=center] at (0,0) {Weekly\\build loop};
 \end{tikzpicture}
 \figcap{Policy I weekly loop.}
-\end{center}
+\end{minipage}\end{center}
 
 \section{Policy II: The EXPLORE Framework}
 \begin{clausebox}{IGreen}{Policy II clauses}
@@ -529,7 +535,7 @@ Let $\mathcal{S}_t$ be the set of students in semester $t$ and $\pi_t:\mathcal{S
 \]
 where $R_{t-1}$ is the set of statements already used. The bank must therefore grow by at least $|\mathcal{S}_t|$ statements each semester; with five lenses, each lens must supply about $|\mathcal{S}_t|/5$.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[es/.style={draw=#1,line width=1.1pt,fill=white,rounded corners=3pt,minimum width=3.3cm,minimum height=1.7cm,align=center,font=\footnotesize\bfseries,text=Navy}]
   \foreach \i/\x/\y/\c/\e/\s in {1/0/0/Saffron/{E1 Community\\digitisation utility}/{Python foundations}, 2/3.65/0/Saffron/{E2 Efficient systems\\for public services}/{Data structures \& algorithms}, 3/7.3/0/Navy/{E3 AI for\\social good}/{AI skill set}, 4/10.95/0/Navy/{E4 Predictive\\intelligence engine}/{ML \& deep learning}, 5/10.95/-2.55/Navy/{E5 Data pipeline\\\& public dashboard}/{Data science \& engineering}, 6/7.3/-2.55/IGreen/{E6 Conversational \&\\adaptive intelligence}/{RL \& LLMs}, 7/3.65/-2.55/IGreen/{E7 Autonomous \&\\embodied AI system}/{Agentic \& physical AI}, 8/0/-2.55/IGreen/{E8 Combined\\capstone product}/{Capstone integration}}{
     \node[es=\c] (e\i) at (\x,\y) {\e\\[2pt]{\mdseries\color{Muted}\s}};
@@ -538,9 +544,9 @@ where $R_{t-1}$ is the set of statements already used. The bank must therefore g
   \draw[a] (e4.south)--(e5.north);
 \end{tikzpicture}
 \figcap{The EXPLORE ladder: semesters I--VIII, each with a core skill and an individual project.}
-\end{center}
+\end{minipage}\end{center}
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
   \node[circle,fill=Navy,text=white,font=\small\bfseries,align=center,minimum size=2.4cm] (c) at (0,0) {Central\\Exploration\\Register};
   \foreach \ang/\t/\s/\col in {90/Industry/{partners, start-ups, alumni}/Saffron, 18/Village/{panchayats, farmers, artisans}/IGreen, -54/State/{e-governance departments}/SaffronDk, -126/National/{Digital India, Skill India}/IGreen!70!black, 162/SDG/{17 UN goals}/Navy}{
@@ -548,7 +554,7 @@ where $R_{t-1}$ is the set of statements already used. The bank must therefore g
     \draw[a,\col] (l\ang) -- (c);}
 \end{tikzpicture}
 \figcap{Five problem lenses feeding a single register.}
-\end{center}
+\end{minipage}\end{center}
 
 \textbf{Project rubric:} problem understanding and real-world fit 15\%; skill application 25\%; implementation 25\%; data and evidence 10\%; documentation 10\%; GitHub and e-Portfolio compliance 10\%; presentation or viva 5\%.
 
@@ -557,7 +563,7 @@ where $R_{t-1}$ is the set of statements already used. The bank must therefore g
 \textbf{III.1} The written end-semester examination is replaced by a 24-hour hackathon end-examination. \textbf{III.2} All 100 marks come from demonstrated skill across four components. \textbf{III.3} A student passes with at least 40/100 overall and 20/50 in Component D. \textbf{III.4} Generative AI is permitted only with a disclosure log. \textbf{III.5} Team marks are adjusted for individual contribution by a factor $f_i \in [0.6, 1.1]$.
 \end{clausebox}
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
   \def\r{2.2}\def\R{3.4}
   \foreach \s/\e/\c/\m in {0/90/Saffron/25, 90/144/Navy/15, 144/180/IGreen!70!black/10, 180/360/IGreen/50}{
@@ -570,7 +576,7 @@ where $R_{t-1}$ is the set of statements already used. The bank must therefore g
     \fill[\c] (4.0,\y-0.15) rectangle (4.3,\y+0.15); \node[anchor=west,font=\small,text=Navy] at (4.4,\y) {\t};}
 \end{tikzpicture}
 \figcap{The 100-mark architecture.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Scoring model}
 \[
@@ -593,7 +599,7 @@ Leaderboard band marks: $B_{i2} = 5$ if rank $\le$ top 10\%, 4 if $\le$ 25\%, 3 
 \textbf{IV.1} The curriculum comprises sixteen courses in three tracks. \textbf{IV.2} Each course has five units with hands-on outcomes, 45 lecture and 30 laboratory hours (L--T--P--C 3--0--2--4) and eight labs. \textbf{IV.3} Each course maps five COs to Bloom levels. \textbf{IV.4} Each course ends in an enterprise capstone product with recommended certifications. \textbf{IV.5} Where Policy III is adopted, its 100-mark scheme replaces the curriculum's default assessment.
 \end{clausebox}
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[crs/.style={draw=#1,line width=0.9pt,fill=white,rounded corners=2pt,font=\scriptsize,text=Navy,align=center,minimum width=2.95cm,minimum height=0.62cm,inner sep=2pt}]
   \node[bs,minimum width=16cm] at (7.6,6.15) {Core AI Track (EAI-101 to EAI-110)};
   \foreach \i/\t in {0/{101 Artificial Intelligence},1/{102 Machine Learning},2/{103 Deep Learning},3/{104 Reinforcement Learning},4/{105 Computer Vision}}{\node[crs=Saffron] at (\i*3.2+1.2,5.35) {\t};}
@@ -604,7 +610,7 @@ Leaderboard band marks: $B_{i2} = 5$ if rank $\le$ top 10\%, 4 if $\le$ 25\%, 3 
   \node[crs=IGreen,minimum width=10cm,minimum height=0.7cm,font=\small] at (7.6,1.0) {116 Forward Deployed Engineering: embed with a client, build, deploy, measure value};
 \end{tikzpicture}
 \figcap{Sixteen courses in three tracks.}
-\end{center}
+\end{minipage}\end{center}
 
 \begin{center}
 {\small
@@ -625,11 +631,11 @@ AI Product Manager / Solutions Architect & 101, 107, 110 & 106, 109, 116\\ \hlin
 \end{center}
 
 % =====================================================================
-\part{Curriculum and Assessment Engineering}
+\policypart{Curriculum and Assessment Engineering}
 % =====================================================================
 \section{The Curriculum Engineering Method}
 \label{sec:cem}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
   \def\R{3.4}
   \foreach \i/\t/\c in {0/{1. Skill horizon\\2026--2035}/Navy, 1/{2. Job roles\\\& pathways}/Saffron, 2/{3. Course outcomes\\(Bloom, CO--PO)}/IGreen, 3/{4. Five units with\\hands-on outcomes}/Navy, 4/{5. Three-layer\\lesson design}/Saffron, 5/{6. Labs, capstone,\\certifications}/IGreen, 6/{7. Policy III\\assessment}/Navy, 7/{8. Attainment \&\\annual review}/Saffron}{
@@ -639,10 +645,10 @@ AI Product Manager / Solutions Architect & 101, 107, 110 & 106, 109, 116\\ \hlin
   \node[font=\small\bfseries,text=Navy,align=center] at (0,0) {Backward design,\\forward review};
 \end{tikzpicture}
 \figcap{The eight-step curriculum engineering cycle.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Backward-design pipeline}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.3cm]
   \foreach \i/\t/\s in {1/{Skill\\horizon}/bs, 2/{Role\\profiles}/bn, 3/{Competency\\model}/bg, 4/{Course\\outcomes}/bs, 5/{Units \&\\labs}/bn, 6/{Assessment\\design}/bg, 7/{Delivery\\(3 layers)}/bs}{
     \ifnum\i=1 \node[\s,minimum width=1.9cm,minimum height=1.2cm] (p\i) {\t};
@@ -650,10 +656,10 @@ AI Product Manager / Solutions Architect & 101, 107, 110 & 106, 109, 116\\ \hlin
   \draw[as,rounded corners] (p7.south) -- ++(0,-0.65) -| node[pos=0.25,below,font=\scriptsize,text=SaffronDk] {attainment data revise outcomes and units every year} (p1.south);
 \end{tikzpicture}
 \figcap{Design runs from right-of-market needs to delivery; attainment data flow back each year.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Skill horizon 2026--2035}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.55cm]
   \draw[Navy,line width=1.4pt,-{Stealth[length=3mm]}] (0,0) -- (10.4,0);
   \foreach \y in {2026,...,2035}{\pgfmathtruncatemacro{\x}{\y-2026}\draw[Navy] (\x+0.2,-0.12)--(\x+0.2,0.12); \node[font=\scriptsize,text=Muted,below] at (\x+0.2,-0.12) {\y};}
@@ -665,7 +671,7 @@ AI Product Manager / Solutions Architect & 101, 107, 110 & 106, 109, 116\\ \hlin
   \node[text=white,align=center,font=\footnotesize] at (8.275,1.6) {\textbf{Wave 3, 2032--2035}\\\textbf{Autonomous, quantum-safe \& edge}\\embodied AI, digital twins,\\post-quantum migration,\\edge intelligence};
 \end{tikzpicture}
 \figcap{Three-wave skill horizon (a planning forecast reviewed each semester).}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Course pack standard}
 Every course is published as an open GitHub course pack containing: syllabus and lesson plan with CO--PO mapping; unit notes and presentations with sources; laboratory manual, notebooks and auto-graded problem sets; Bloom-tagged question bank and quizzes; projects, research ideas and assignments; interview preparation and certification map; a three-layer map for every unit; and a CO attainment workbook for NBA and NAAC.
@@ -705,11 +711,11 @@ Verifiable evidence & & $\bullet$ & & & & $\bullet$ & & \\ \hline
 \end{center}
 
 % =====================================================================
-\part{Operations}
+\policypart{Operations}
 % =====================================================================
 \section{Digital Evidence Platform}
 \label{sec:dep}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.55cm and 0.6cm]
   \node[bst,minimum width=2.7cm,minimum height=1.1cm] (st) {Student\\commits code};
   \node[b,right=of st,minimum width=2.7cm,minimum height=1.1cm] (gh) {Department\\GitHub org};
@@ -726,7 +732,7 @@ Verifiable evidence & & $\bullet$ & & & & $\bullet$ & & \\ \hline
   \draw[ag] (gh.south west) to[bend right=35] (out.west);
 \end{tikzpicture}
 \figcap{Evidence data flow from student work to portfolio and accreditation reports.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Data model}
 \begin{center}
@@ -747,7 +753,7 @@ Skill Passport & badge, evidence link, verifier, credit value & lifelong, studen
 All processing follows the Digital Personal Data Protection Act 2023 and institutional policy: purpose limitation to education and accreditation; informed consent before publishing student work or user data; consent and anonymisation for any data collected from community users; role-based access to marks; and secure deletion at the end of retention.
 
 \section{Governance}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.55cm and 0.35cm]
   \node[bn,minimum width=4.6cm] (ac) {Academic Council / Board of Studies};
   \node[bs,below=of ac,minimum width=4.6cm] (pc) {SFHEP Policy Cell (Dean-led)};
@@ -763,7 +769,7 @@ All processing follows the Digital Personal Data Protection Act 2023 and institu
   \draw[a] (cc)--(s.north -| cc); \draw[a] (ai)--(s); \draw[a] (ee)--(s.north -| ee);
 \end{tikzpicture}
 \figcap{Governance structure.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{RACI matrix}
 \begin{center}
@@ -786,7 +792,7 @@ Annual curriculum review & A & R & R & C & C & C & C\\ \hline
 
 \section{Risk Register}
 \label{sec:risk}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.65cm,y=1.1cm]
   \foreach \i in {1,...,5}{\foreach \j in {1,...,5}{
     \pgfmathtruncatemacro{\s}{\i*\j}
@@ -799,7 +805,7 @@ Annual curriculum review & A & R & R & C & C & C & C\\ \hline
     \node[circle,fill=Navy,text=white,font=\scriptsize\bfseries,inner sep=1.5pt] at (\x,\y) {\n};}
 \end{tikzpicture}
 \figcap{Risk heat map before mitigation (likelihood $\times$ impact, 1--5).}
-\end{center}
+\end{minipage}\end{center}
 
 \begin{center}
 {\small
@@ -818,7 +824,7 @@ R7 & Student overload & 3 & 3 & Same syllabus; studio replaces, not adds; rest r
 \end{center}
 
 \section{Institutional Maturity Model}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
   \foreach \i/\t/\s/\c in {0/{L0 Conventional}/{lecture, written exams}/NavyT, 1/{L1 Pilot}/{one department, one course}/SaffronT, 2/{L2 Department}/{studio + EXPLORE + Policy III}/Saffron!55, 3/{L3 Institution}/{all programmes, evidence platform}/GreenT, 4/{L4 Leader}/{annual review, research, CoE}/IGreen}{
     \fill[\c,draw=Navy,line width=0.8pt] (\i*3.1,0) rectangle (\i*3.1+3.0,\i*0.9+1.1);
@@ -827,7 +833,7 @@ R7 & Student overload & 3 & 3 & Same syllabus; studio replaces, not adds; rest r
   \draw[as,line width=1.4pt] (0,5.4) -- (15.4,5.4) node[pos=0.5,above,font=\small,text=SaffronDk] {maturity and evidence of impact};
 \end{tikzpicture}
 \figcap{Five maturity levels for institutions adopting SFHEP-2026.}
-\end{center}
+\end{minipage}\end{center}
 
 \begin{center}
 {\small
@@ -843,7 +849,7 @@ Evidence & Course repositories & Department GitHub organisation & Full platform,
 \end{center}
 
 % =====================================================================
-\part{Implementation and Measurement}
+\policypart{Implementation and Measurement}
 % =====================================================================
 \section{One Semester, All Instruments}
 \begin{center}
@@ -863,7 +869,7 @@ Evidence & Course repositories & Department GitHub organisation & Full platform,
 \end{center}
 
 \section{Implementation Roadmap}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.0cm,y=0.78cm]
   \foreach \m in {0,3,6,9,12,15,18,21,24}{\draw[NavyT] (\m*0.5+3.6,0.4) -- (\m*0.5+3.6,-6.6); \node[font=\scriptsize,text=Muted] at (\m*0.5+3.6,0.75) {M\m};}
   \foreach \y/\t/\s/\e/\c in {0/{Skill-gap audit \& plan}/0/2/Navy, -1/{Statutory approval}/1/4/Navy, -2/{FDP \& mentor training}/2/5/Saffron, -3/{Problem bank \& register}/2/5/Saffron, -4/{Pilot semester (L1)}/5/11/IGreen, -5/{Review \& revision}/11/13/SaffronDk, -6/{Scale-up (L2--L3)}/13/24/IGreen}{
@@ -871,7 +877,7 @@ Evidence & Course repositories & Department GitHub organisation & Full platform,
     \fill[\c,rounded corners=2pt] (\s*0.5+3.6,\y-0.3) rectangle (\e*0.5+3.6,\y+0.3);}
 \end{tikzpicture}
 \figcap{Typical 24-month roadmap (M = month).}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Resource model}
 For a department with $N$ students per year across $Y$ years, the framework requires per semester:
@@ -903,7 +909,7 @@ Graduate outcomes & placement, higher study, start-ups, publications & tracked a
 \end{center}
 \textit{Targets are indicative design values for institutional planning, to be fixed by each adopting institution after its pilot.}
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
   \fill[white,draw=Navy,line width=1.2pt,rounded corners=6pt] (0,0) rectangle (15.6,6.0);
   \fill[Navy,rounded corners=6pt] (0,5.3) rectangle (15.6,6.0); \fill[Navy] (0,5.3) rectangle (15.6,5.5);
@@ -930,14 +936,14 @@ Graduate outcomes & placement, higher study, start-ups, publications & tracked a
   \end{scope}
 \end{tikzpicture}
 \figcap{Illustrative dashboard layout. Values are placeholders, not results.}
-\end{center}
+\end{minipage}\end{center}
 
 
 \section{How SFHEP-2026 Helps from 2026 to 2035}
 \label{sec:horizon2035}
 SFHEP-2026 is designed for the decade, not for a single academic year. Its benefits accumulate in three phases that match the three waves of the skill horizon (Section~\ref{sec:cem}), and three built-in mechanisms keep it current as technology changes.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.52cm,y=1cm]
   \foreach \yr in {2026,...,2035}{\pgfmathtruncatemacro{\x}{\yr-2026}\node[font=\scriptsize\bfseries,text=Navy] at (\x+1.55,7.35) {\yr};}
   \fill[Saffron,rounded corners=3pt] (1.05,6.6) rectangle (4.0,7.05); \node[font=\scriptsize\bfseries,text=white] at (2.52,6.83) {Phase 1: Build \& pilot};
@@ -955,7 +961,7 @@ SFHEP-2026 is designed for the decade, not for a single academic year. Its benef
   \draw[as,line width=1.6pt] (1.05,0.55) -- (11.0,0.55) node[midway,below,font=\small,text=SaffronDk] {annual skill-horizon review keeps every phase current};
 \end{tikzpicture}
 \figcap{What SFHEP-2026 delivers to each stakeholder in each phase of the decade.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Phase 1, 2026--2028: build and pilot}
 \begin{itemize}
@@ -981,18 +987,18 @@ SFHEP-2026 is designed for the decade, not for a single academic year. Its benef
 \end{itemize}
 
 \subsection{Why the framework stays current to 2035}
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[node distance=0.5cm]
   \node[bs,minimum width=4.4cm,minimum height=1.6cm,text width=4.1cm] (m1) {Skill-horizon review\\[2pt]\footnotesize\mdseries reviewed every semester; courses revised annually (Policy IV, M2)};
   \node[bn,right=of m1,minimum width=4.4cm,minimum height=1.6cm,text width=4.1cm] (m2) {Living problem register\\[2pt]\footnotesize\mdseries new problems every semester from five lenses; saturated ones retired (Policy II)};
   \node[bg,right=of m2,minimum width=4.4cm,minimum height=1.6cm,text width=4.1cm] (m3) {Skill-based assessment\\[2pt]\footnotesize\mdseries marks follow whatever tools industry uses; no question bank to go stale (Policy III)};
 \end{tikzpicture}
 \figcap{Three built-in renewal mechanisms.}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{Cumulative impact (illustrative)}
 For one department admitting $N=120$ students a year over a four-year programme, each student completes one exploration project per semester. At full scale this yields $N \times Y \times 2 = 960$ real-world projects per academic year. If a pilot runs in 2027--28 and full scale begins in 2028--29, the department will have produced the following cumulative total by 2034--35:
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[width=14cm,height=6cm,ybar,bar width=18pt,ymin=0,ymax=7600,
   symbolic x coords={2027--28,2028--29,2029--30,2030--31,2031--32,2032--33,2033--34,2034--35},xtick={2027--28,2028--29,2029--30,2030--31,2031--32,2032--33,2033--34,2034--35},bar shift=0pt,/pgf/number format/1000 sep={,},
@@ -1004,7 +1010,7 @@ For one department admitting $N=120$ students a year over a four-year programme,
 \end{axis}
 \end{tikzpicture}
 \figcap{Illustrative cumulative real-world projects for one department (pilot: one batch of 120 students for one semester; full scale: 960 projects a year). A planning estimate, not a forecast.}
-\end{center}
+\end{minipage}\end{center}
 
 \section{Engagement Models}
 \begin{center}

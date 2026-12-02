@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="policy/SFHEP_2026_Policy_Framework.pdf"><img src="https://img.shields.io/badge/Policy_Document-27--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Policy PDF"></a>
+  <a href="policy/SFHEP_2026_Policy_Framework.pdf"><img src="https://img.shields.io/badge/Policy_Document-40--page_PDF-FF9933?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Policy PDF"></a>
   <a href="policy/SFHEP_2026_Policy_Framework.tex"><img src="https://img.shields.io/badge/Source-LaTeX-000080?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX source"></a>
   <a href="https://drssnaiml1-cell.github.io/algoprofessor-SFHEP_2026_Policy_Framework/"><img src="https://img.shields.io/badge/Live_Site-Interactive-138808?style=for-the-badge&logo=githubpages&logoColor=white" alt="Interactive site"></a>
   <a href="mailto:ceo@algoprofessor.com"><img src="https://img.shields.io/badge/Adopt_it-ceo%40algoprofessor.com-FF9933?style=for-the-badge&logo=maildotru&logoColor=white" alt="Contact"></a>
@@ -37,7 +37,7 @@
 
 > **Policy statement.** Every graduate shall leave with verified, industry-recognised skills, a public portfolio of deployed work solving real problems, and the judgement to build AI responsibly; and every mark awarded shall be evidence of what the student can build, explain and defend.
 
-📘 **[Read the policy document (27 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 25+ TikZ/pgfplots diagrams · Indian flag colour theme
+📘 **[Read the policy document (40 pages, PDF)](policy/SFHEP_2026_Policy_Framework.pdf)** · LaTeX source: [`policy/SFHEP_2026_Policy_Framework.tex`](policy/SFHEP_2026_Policy_Framework.tex) · Times New Roman · 25+ TikZ/pgfplots diagrams · Indian flag colour theme
 
 ---
 
@@ -191,7 +191,7 @@ Targets are indicative planning values, set by each institution after its pilot.
 algoprofessor-SFHEP_2026_Policy_Framework/
 ├── policy/
 │   ├── SFHEP_2026_Policy_Framework.tex   # LaTeX source (Times New Roman, TikZ/pgfplots)
-│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 27-page policy document
+│   └── SFHEP_2026_Policy_Framework.pdf   # compiled 40-page policy document
 ├── index.html                            # interactive site (GitHub Pages)
 ├── assets/                               # logo, icon and animated SVGs
 ├── tools/make_svgs.py                    # regenerates every animated SVG
